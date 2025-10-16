@@ -80,7 +80,7 @@ Interested in maintaining and growing the project? Fill out our [Contributor App
 
 - Clone the repository:
   ```bash
-  git clone https://github.com/Suryanshu-Nabheet/coderx.git
+  git clone https://github.com/Suryanshu-Nabheet/CoderX.git
   ```
 - Install dependencies:
   ```bash
