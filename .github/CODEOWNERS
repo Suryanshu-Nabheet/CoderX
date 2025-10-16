@@ -1,0 +1,30 @@
+# Code Owners for coderx
+# These users/teams will automatically be requested for review when files are modified
+
+# Global ownership - repository maintainers
+* @coderx-labs/coderx-maintainers
+
+# GitHub workflows and CI/CD configuration - require maintainer review
+/.github/ @coderx-labs/coderx-maintainers
+/package.json @coderx-labs/coderx-maintainers
+/pnpm-lock.yaml @coderx-labs/coderx-maintainers
+
+# Security-sensitive configurations - require maintainer review
+/.env* @coderx-labs/coderx-maintainers
+/wrangler.toml @coderx-labs/coderx-maintainers  
+/Dockerfile @coderx-labs/coderx-maintainers
+/docker-compose.yaml @coderx-labs/coderx-maintainers
+
+# Core application architecture - require maintainer review
+/app/lib/.server/ @coderx-labs/coderx-maintainers
+/app/routes/api.* @coderx-labs/coderx-maintainers
+
+# Build and deployment configuration - require maintainer review
+/vite*.config.ts @coderx-labs/coderx-maintainers
+/tsconfig.json @coderx-labs/coderx-maintainers
+/uno.config.ts @coderx-labs/coderx-maintainers
+/eslint.config.mjs @coderx-labs/coderx-maintainers
+
+# Documentation (optional review)
+/*.md
+/docs/
