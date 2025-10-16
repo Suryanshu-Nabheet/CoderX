@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: CoderX related issues
-    url: https://github.com/coderx/coderx/issues/new/choose
-    about: Report issues related to CoderX (not CoderX)
+    url: https://github.com/Suryanshu-Nabheet/CoderX/issues/new/choose
+    about: Report issues related to CoderX
   - name: Chat
-    url: https://thinktank.ottomator.ai
+    url: https://github.com/Suryanshu-Nabheet/CoderX/discussions
     about: Ask questions and discuss with other CoderX users.
