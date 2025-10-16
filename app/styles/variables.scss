@@ -1,0 +1,255 @@
+/* Color Tokens Light Theme */
+:root,
+:root[data-theme='light'] {
+  --coderx-elements-borderColor: theme('colors.alpha.gray.10');
+  --coderx-elements-borderColorActive: theme('colors.accent.600');
+
+  --coderx-elements-bg-depth-1: theme('colors.gray.900');
+  --coderx-elements-bg-depth-2: theme('colors.gray.800');
+  --coderx-elements-bg-depth-3: theme('colors.gray.700');
+  --coderx-elements-bg-depth-4: theme('colors.alpha.gray.5');
+
+  --coderx-elements-textPrimary: theme('colors.white');
+  --coderx-elements-textSecondary: theme('colors.gray.300');
+  --coderx-elements-textTertiary: theme('colors.gray.400');
+
+  --coderx-elements-code-background: theme('colors.gray.800');
+  --coderx-elements-code-text: theme('colors.white');
+
+  --coderx-elements-button-primary-background: theme('colors.alpha.accent.10');
+  --coderx-elements-button-primary-backgroundHover: theme('colors.alpha.accent.20');
+  --coderx-elements-button-primary-text: theme('colors.accent.500');
+
+  --coderx-elements-button-secondary-background: theme('colors.alpha.gray.5');
+  --coderx-elements-button-secondary-backgroundHover: theme('colors.alpha.gray.10');
+  --coderx-elements-button-secondary-text: theme('colors.gray.950');
+
+  --coderx-elements-button-danger-background: theme('colors.alpha.red.10');
+  --coderx-elements-button-danger-backgroundHover: theme('colors.alpha.red.20');
+  --coderx-elements-button-danger-text: theme('colors.red.500');
+
+  --coderx-elements-item-contentDefault: theme('colors.alpha.gray.50');
+  --coderx-elements-item-contentActive: theme('colors.gray.950');
+  --coderx-elements-item-contentAccent: theme('colors.accent.700');
+  --coderx-elements-item-contentDanger: theme('colors.red.500');
+  --coderx-elements-item-backgroundDefault: rgba(0, 0, 0, 0);
+  --coderx-elements-item-backgroundActive: theme('colors.alpha.gray.5');
+  --coderx-elements-item-backgroundAccent: theme('colors.alpha.accent.10');
+  --coderx-elements-item-backgroundDanger: theme('colors.alpha.red.10');
+
+  --coderx-elements-loader-background: theme('colors.alpha.gray.10');
+  --coderx-elements-loader-progress: theme('colors.accent.500');
+
+  --coderx-elements-artifacts-background: theme('colors.gray.900');
+  --coderx-elements-artifacts-backgroundHover: theme('colors.alpha.gray.2');
+  --coderx-elements-artifacts-borderColor: var(--coderx-elements-borderColor);
+  --coderx-elements-artifacts-inlineCode-background: theme('colors.gray.800');
+  --coderx-elements-artifacts-inlineCode-text: var(--coderx-elements-textPrimary);
+
+  --coderx-elements-actions-background: theme('colors.gray.900');
+  --coderx-elements-actions-code-background: theme('colors.gray.800');
+
+  --coderx-elements-messages-background: theme('colors.gray.800');
+  --coderx-elements-messages-linkColor: theme('colors.accent.400');
+  --coderx-elements-messages-code-background: theme('colors.gray.900');
+  --coderx-elements-messages-inlineCode-background: theme('colors.gray.700');
+  --coderx-elements-messages-inlineCode-text: theme('colors.white');
+
+  --coderx-elements-icon-success: theme('colors.green.400');
+  --coderx-elements-icon-error: theme('colors.red.400');
+  --coderx-elements-icon-primary: theme('colors.white');
+  --coderx-elements-icon-secondary: theme('colors.gray.300');
+  --coderx-elements-icon-tertiary: theme('colors.gray.400');
+
+  --coderx-elements-dividerColor: theme('colors.gray.700');
+
+  --coderx-elements-prompt-background: theme('colors.alpha.gray.80');
+
+  --coderx-elements-sidebar-dropdownShadow: theme('colors.alpha.gray.10');
+  --coderx-elements-sidebar-buttonBackgroundDefault: theme('colors.alpha.accent.10');
+  --coderx-elements-sidebar-buttonBackgroundHover: theme('colors.alpha.accent.20');
+  --coderx-elements-sidebar-buttonText: theme('colors.accent.700');
+
+  --coderx-elements-preview-addressBar-background: theme('colors.gray.800');
+  --coderx-elements-preview-addressBar-backgroundHover: theme('colors.alpha.gray.5');
+  --coderx-elements-preview-addressBar-backgroundActive: theme('colors.gray.700');
+  --coderx-elements-preview-addressBar-text: var(--coderx-elements-textSecondary);
+  --coderx-elements-preview-addressBar-textActive: var(--coderx-elements-textPrimary);
+
+  --coderx-elements-terminals-background: theme('colors.gray.900');
+  --coderx-elements-terminals-buttonBackground: var(--coderx-elements-bg-depth-4);
+
+  --coderx-elements-cta-background: theme('colors.gray.800');
+  --coderx-elements-cta-text: theme('colors.white');
+
+  /* Terminal Colors */
+  --coderx-terminal-background: var(--coderx-elements-terminals-background);
+  --coderx-terminal-foreground: #ffffff;
+  --coderx-terminal-selection-background: #ffffff40;
+  --coderx-terminal-black: #000000;
+  --coderx-terminal-red: #ff5c57;
+  --coderx-terminal-green: #5af78e;
+  --coderx-terminal-yellow: #f3f99d;
+  --coderx-terminal-blue: #57c7ff;
+  --coderx-terminal-magenta: #ff6ac1;
+  --coderx-terminal-cyan: #9aedfe;
+  --coderx-terminal-white: #f1f1f0;
+  --coderx-terminal-brightBlack: #686868;
+  --coderx-terminal-brightRed: #ff5c57;
+  --coderx-terminal-brightGreen: #5af78e;
+  --coderx-terminal-brightYellow: #f3f99d;
+  --coderx-terminal-brightBlue: #57c7ff;
+  --coderx-terminal-brightMagenta: #ff6ac1;
+  --coderx-terminal-brightCyan: #9aedfe;
+  --coderx-terminal-brightWhite: #f1f1f0;
+  --modern-scrollbar-thumb-background: rgba(100, 100, 100, 0.3); // Example light theme color
+  --modern-scrollbar-thumb-backgroundHover: rgba(74, 74, 74, 0.8);
+}
+
+/* Color Tokens Dark Theme */
+:root,
+:root[data-theme='dark'] {
+  --coderx-elements-borderColor: theme('colors.alpha.white.10');
+  --coderx-elements-borderColorActive: theme('colors.accent.400');
+
+  --coderx-elements-bg-depth-1: theme('colors.black');
+  --coderx-elements-bg-depth-2: theme('colors.gray.950');
+  --coderx-elements-bg-depth-3: theme('colors.gray.900');
+  --coderx-elements-bg-depth-4: theme('colors.alpha.white.5');
+
+  --coderx-elements-textPrimary: theme('colors.white');
+  --coderx-elements-textSecondary: theme('colors.gray.300');
+  --coderx-elements-textTertiary: theme('colors.gray.400');
+
+  --coderx-elements-code-background: theme('colors.gray.800');
+  --coderx-elements-code-text: theme('colors.white');
+
+  --coderx-elements-button-primary-background: theme('colors.alpha.accent.10');
+  --coderx-elements-button-primary-backgroundHover: theme('colors.alpha.accent.20');
+  --coderx-elements-button-primary-text: theme('colors.accent.400');
+
+  --coderx-elements-button-secondary-background: theme('colors.alpha.white.5');
+  --coderx-elements-button-secondary-backgroundHover: theme('colors.alpha.white.10');
+  --coderx-elements-button-secondary-text: theme('colors.white');
+
+  --coderx-elements-button-danger-background: theme('colors.alpha.red.10');
+  --coderx-elements-button-danger-backgroundHover: theme('colors.alpha.red.20');
+  --coderx-elements-button-danger-text: theme('colors.red.500');
+
+  --coderx-elements-item-contentDefault: theme('colors.alpha.white.50');
+  --coderx-elements-item-contentActive: theme('colors.white');
+  --coderx-elements-item-contentAccent: theme('colors.accent.500');
+  --coderx-elements-item-contentDanger: theme('colors.red.500');
+  --coderx-elements-item-backgroundDefault: rgba(255, 255, 255, 0);
+  --coderx-elements-item-backgroundActive: theme('colors.alpha.white.10');
+  --coderx-elements-item-backgroundAccent: theme('colors.alpha.accent.10');
+  --coderx-elements-item-backgroundDanger: theme('colors.alpha.red.10');
+
+  --coderx-elements-loader-background: theme('colors.alpha.gray.10');
+  --coderx-elements-loader-progress: theme('colors.accent.500');
+
+  --coderx-elements-artifacts-background: theme('colors.black');
+  --coderx-elements-artifacts-backgroundHover: theme('colors.alpha.white.5');
+  --coderx-elements-artifacts-borderColor: var(--coderx-elements-borderColor);
+  --coderx-elements-artifacts-inlineCode-background: theme('colors.gray.900');
+  --coderx-elements-artifacts-inlineCode-text: theme('colors.white');
+
+  --coderx-elements-actions-background: theme('colors.black');
+  --coderx-elements-actions-code-background: theme('colors.gray.900');
+
+  --coderx-elements-messages-background: theme('colors.gray.900');
+  --coderx-elements-messages-linkColor: theme('colors.accent.400');
+  --coderx-elements-messages-code-background: theme('colors.black');
+  --coderx-elements-messages-inlineCode-background: theme('colors.gray.800');
+  --coderx-elements-messages-inlineCode-text: var(--coderx-elements-textPrimary);
+
+  --coderx-elements-icon-success: theme('colors.green.400');
+  --coderx-elements-icon-error: theme('colors.red.400');
+  --coderx-elements-icon-primary: theme('colors.gray.950');
+  --coderx-elements-icon-secondary: theme('colors.gray.600');
+  --coderx-elements-icon-tertiary: theme('colors.gray.500');
+
+  --coderx-elements-dividerColor: theme('colors.gray.100');
+
+  --coderx-elements-prompt-background: theme('colors.alpha.gray.80');
+
+  --coderx-elements-sidebar-dropdownShadow: theme('colors.alpha.gray.30');
+  --coderx-elements-sidebar-buttonBackgroundDefault: theme('colors.alpha.accent.10');
+  --coderx-elements-sidebar-buttonBackgroundHover: theme('colors.alpha.accent.20');
+  --coderx-elements-sidebar-buttonText: theme('colors.accent.500');
+
+  --coderx-elements-preview-addressBar-background: var(--coderx-elements-bg-depth-1);
+  --coderx-elements-preview-addressBar-backgroundHover: theme('colors.alpha.white.5');
+  --coderx-elements-preview-addressBar-backgroundActive: var(--coderx-elements-bg-depth-1);
+  --coderx-elements-preview-addressBar-text: var(--coderx-elements-textSecondary);
+  --coderx-elements-preview-addressBar-textActive: var(--coderx-elements-textPrimary);
+
+  --coderx-elements-terminals-background: var(--coderx-elements-bg-depth-1);
+  --coderx-elements-terminals-buttonBackground: var(--coderx-elements-bg-depth-3);
+
+  --coderx-elements-cta-background: theme('colors.alpha.white.10');
+  --coderx-elements-cta-text: theme('colors.white');
+
+  /* Terminal Colors */
+  --coderx-terminal-background: var(--coderx-elements-terminals-background);
+  --coderx-terminal-foreground: #eff0eb;
+  --coderx-terminal-selection-background: #97979b33;
+  --coderx-terminal-black: #000000;
+  --coderx-terminal-red: #ff5c57;
+  --coderx-terminal-green: #5af78e;
+  --coderx-terminal-yellow: #f3f99d;
+  --coderx-terminal-blue: #57c7ff;
+  --coderx-terminal-magenta: #ff6ac1;
+  --coderx-terminal-cyan: #9aedfe;
+  --coderx-terminal-white: #f1f1f0;
+  --coderx-terminal-brightBlack: #686868;
+  --coderx-terminal-brightRed: #ff5c57;
+  --coderx-terminal-brightGreen: #5af78e;
+  --coderx-terminal-brightYellow: #f3f99d;
+  --coderx-terminal-brightBlue: #57c7ff;
+  --coderx-terminal-brightMagenta: #ff6ac1;
+  --coderx-terminal-brightCyan: #9aedfe;
+  --coderx-terminal-brightWhite: #f1f1f0;
+  --modern-scrollbar-thumb-background: rgba(100, 100, 100, 0.3); // Example dark theme color (adjust as needed)
+  --modern-scrollbar-thumb-backgroundHover: rgba(10, 10, 10, 0.8);
+}
+
+/*
+ * Element Tokens
+ *
+ * Hierarchy: Element Token -> (Element Token | Color Tokens) -> Primitives
+ */
+:root {
+  --header-height: 54px;
+  --chat-max-width: 33rem;
+  --chat-min-width: 533px;
+  --workbench-width: min(calc(100% - var(--chat-min-width)), 2536px);
+  --workbench-inner-width: var(--workbench-width);
+  --workbench-left: calc(100% - var(--workbench-width));
+
+  /* Toasts */
+  --toastify-color-progress-success: var(--coderx-elements-icon-success);
+  --toastify-color-progress-error: var(--coderx-elements-icon-error);
+
+  /* Terminal */
+  --coderx-elements-terminal-backgroundColor: var(--coderx-terminal-background);
+  --coderx-elements-terminal-textColor: var(--coderx-terminal-foreground);
+  --coderx-elements-terminal-cursorColor: var(--coderx-terminal-foreground);
+  --coderx-elements-terminal-selection-backgroundColor: var(--coderx-terminal-selection-background);
+  --coderx-elements-terminal-color-black: var(--coderx-terminal-black);
+  --coderx-elements-terminal-color-red: var(--coderx-terminal-red);
+  --coderx-elements-terminal-color-green: var(--coderx-terminal-green);
+  --coderx-elements-terminal-color-yellow: var(--coderx-terminal-yellow);
+  --coderx-elements-terminal-color-blue: var(--coderx-terminal-blue);
+  --coderx-elements-terminal-color-magenta: var(--coderx-terminal-magenta);
+  --coderx-elements-terminal-color-cyan: var(--coderx-terminal-cyan);
+  --coderx-elements-terminal-color-white: var(--coderx-terminal-white);
+  --coderx-elements-terminal-color-brightBlack: var(--coderx-terminal-brightBlack);
+  --coderx-elements-terminal-color-brightRed: var(--coderx-terminal-brightRed);
+  --coderx-elements-terminal-color-brightGreen: var(--coderx-terminal-brightGreen);
+  --coderx-elements-terminal-color-brightYellow: var(--coderx-terminal-brightYellow);
+  --coderx-elements-terminal-color-brightBlue: var(--coderx-terminal-brightBlue);
+  --coderx-elements-terminal-color-brightMagenta: var(--coderx-terminal-brightMagenta);
+  --coderx-elements-terminal-color-brightCyan: var(--coderx-terminal-brightCyan);
+  --coderx-elements-terminal-color-brightWhite: var(--coderx-terminal-brightWhite);
+}
