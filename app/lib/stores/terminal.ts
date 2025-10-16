@@ -7,7 +7,7 @@ import { coloredText } from '~/utils/terminal';
 export class TerminalStore {
   #webcontainer: Promise<WebContainer>;
   #terminals: Array<{ terminal: ITerminal; process: WebContainerProcess }> = [];
-  #coderxTerminal = newCoderXShellProcess();
+  #coderXTerminal = newCoderXShellProcess();
 
   showTerminal: WritableAtom<boolean> = import.meta.hot?.data.showTerminal ?? atom(true);
 
@@ -18,8 +18,8 @@ export class TerminalStore {
       import.meta.hot.data.showTerminal = this.showTerminal;
     }
   }
-  get coderxTerminal() {
-    return this.#coderxTerminal;
+  get coderXTerminal() {
+    return this.#coderXTerminal;
   }
 
   toggleTerminal(value?: boolean) {
@@ -28,9 +28,9 @@ export class TerminalStore {
   async attachCoderXTerminal(terminal: ITerminal) {
     try {
       const wc = await this.#webcontainer;
-      await this.#coderxTerminal.init(wc, terminal);
+      await this.#coderXTerminal.init(wc, terminal);
     } catch (error: any) {
-      terminal.write(coloredText.red('Failed to spawn coderx shell\n\n') + error.message);
+      terminal.write(coloredText.red('Failed to spawn CoderX shell\n\n') + error.message);
       return;
     }
   }
