@@ -35,7 +35,7 @@ export function CloseButton({ onClick, className, size = 'md' }: CloseButtonProp
         'text-coderx-elements-textTertiary hover:text-coderx-elements-textSecondary dark:text-coderx-elements-textTertiary-dark dark:hover:text-coderx-elements-textSecondary-dark',
         'rounded-lg hover:bg-coderx-elements-background-depth-2 dark:hover:bg-coderx-elements-background-depth-3',
         'transition-colors duration-200',
-        'focus:outline-none focus:ring-2 focus:ring-purple-500/50',
+        'focus:outline-none focus:ring-2 focus:ring-blue-500/50',
         sizeClasses[size],
         className,
       )}
