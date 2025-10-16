@@ -6,7 +6,7 @@ body:
       value: |
         Thank you for reporting an issue :pray:.
 
-        This issue tracker is for bugs and issues found with [CoderX](https://coderx).
+        This issue tracker is for bugs and issues found with [CoderX](https://github.com/Suryanshu-Nabheet/CoderX).
         If you experience issues related to WebContainer, please file an issue in the official [CoderX WebContainer repo](https://github.com/coderx/webcontainer-core).
 
         The more information you fill in, the better we can help you.
