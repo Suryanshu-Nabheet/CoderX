@@ -110,8 +110,8 @@ export class WorkbenchStore {
   get showTerminal() {
     return this.#terminalStore.showTerminal;
   }
-  get coderxTerminal() {
-    return this.#terminalStore.coderxTerminal;
+  get coderXTerminal() {
+    return this.#terminalStore.coderXTerminal;
   }
   get alert() {
     return this.actionAlert;
@@ -483,7 +483,7 @@ export class WorkbenchStore {
       type,
       runner: new ActionRunner(
         webcontainer,
-        () => this.coderxTerminal,
+        () => this.coderXTerminal,
         (alert) => {
           if (this.#reloadedMessages.has(messageId)) {
             return;
