@@ -42,7 +42,7 @@ Check out our [Contribution Guide](CONTRIBUTING.md) for more details on how to g
 <details>
 <summary><strong>What are the future plans for CoderX?</strong></summary>
 
-Visit our [Roadmap](https://github.com/Suryanshu-Nabheet/CoderX/issues) for the latest updates.  
+Visit our [Roadmap](https://github.com/Suryanshu-Nabheet/CoderX/projects) for the latest updates.  
 New features and improvements are on the way!
 
 </details>
