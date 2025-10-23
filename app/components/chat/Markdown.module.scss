@@ -161,11 +161,22 @@ $code-font-size: 13px;
 
     :is(th, td) {
       padding: 6px 13px;
-      border: 1px solid #dfe2e5;
+      border: 1px solid var(--coderx-elements-borderColor);
+      color: var(--coderx-elements-textPrimary);
+    }
+
+    th {
+      background-color: var(--coderx-elements-background-depth-2);
+      font-weight: 600;
+      color: var(--coderx-elements-textPrimary);
     }
 
     tr:nth-child(2n) {
-      background-color: #f6f8fa;
+      background-color: var(--coderx-elements-background-depth-1);
+    }
+
+    tr:nth-child(2n+1) {
+      background-color: var(--coderx-elements-background-depth-2);
     }
   }
 }
