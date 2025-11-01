@@ -1,10 +1,10 @@
 services:
   app-prod:
-    image: coderx-ai:production
+    image: coderx:production
     build:
       context: .
       dockerfile: Dockerfile
-      target: coderx-ai-production
+      target: coderx-production
     ports:
       - '5173:5173'
     env_file: 
@@ -36,9 +36,9 @@ services:
       - production
 
   app-dev:
-    image: coderx-ai:development
+    image: coderx:development
     build:
-      target: coderx-ai-development
+      target: coderx-development
     env_file: 
       - '.env'
       - '.env.local'
