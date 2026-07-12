@@ -1,0 +1,9 @@
+{
+  "build": {
+    "command": "npm run build",
+    "output": "dist",
+    "env": {
+      "CODERX_DEPLOY_URL": "CODERX_DEPLOY_URL"
+    }
+  }
+}
