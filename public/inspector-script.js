@@ -282,6 +282,8 @@
 
   // Listen for messages from parent
   window.addEventListener('message', function(event) {
+    if (event.source !== window.parent) return;
+
     if (event.data.type === 'INSPECTOR_ACTIVATE') {
       setInspectorActive(event.data.active);
     }

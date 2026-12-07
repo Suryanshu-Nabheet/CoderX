@@ -621,6 +621,10 @@ export const Preview = memo(({ setSelectedElement }: PreviewProps) => {
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
+      if (event.source !== iframeRef.current?.contentWindow) {
+        return;
+      }
+
       if (event.data.type === 'INSPECTOR_READY') {
         if (iframeRef.current?.contentWindow) {
           iframeRef.current.contentWindow.postMessage(
