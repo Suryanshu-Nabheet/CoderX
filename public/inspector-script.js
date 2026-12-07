@@ -2,6 +2,13 @@
   let isInspectorActive = false;
   let inspectorStyle = null;
   let currentHighlight = null;
+  let parentOrigin = '*';
+
+  try {
+    if (document.referrer) {
+      parentOrigin = new URL(document.referrer).origin;
+    }
+  } catch {}
 
   // Function to get relevant styles
   function getRelevantStyles(element) {
@@ -195,7 +202,7 @@
     window.parent.postMessage({
       type: 'INSPECTOR_HOVER',
       elementInfo: elementInfo
-    }, '*');
+    }, parentOrigin);
   }
 
   function handleClick(e) {
@@ -213,7 +220,7 @@
     window.parent.postMessage({
       type: 'INSPECTOR_CLICK',
       elementInfo: elementInfo
-    }, '*');
+    }, parentOrigin);
   }
 
   function handleMouseLeave() {
@@ -284,11 +291,15 @@
   window.addEventListener('message', function(event) {
     if (event.source !== window.parent) return;
 
+    if (event.origin && event.origin !== 'null') {
+      parentOrigin = event.origin;
+    }
+
     if (event.data.type === 'INSPECTOR_ACTIVATE') {
       setInspectorActive(event.data.active);
     }
   });
 
   // Auto-inject if inspector is already active
-  window.parent.postMessage({ type: 'INSPECTOR_READY' }, '*');
+  window.parent.postMessage({ type: 'INSPECTOR_READY' }, parentOrigin);
 })();

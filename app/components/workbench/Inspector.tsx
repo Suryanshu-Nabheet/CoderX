@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 
+function getIframeOrigin(iframe: HTMLIFrameElement | null): string {
+  try {
+    const origin = iframe?.src ? new URL(iframe.src).origin : '*';
+
+    return origin === 'null' ? '*' : origin;
+  } catch {
+    return '*';
+  }
+}
+
 interface InspectorProps {
   isActive: boolean;
   iframeRef: React.RefObject<HTMLIFrameElement>;
@@ -77,7 +87,7 @@ export const Inspector = ({ isActive, iframeRef, onElementSelect }: InspectorPro
             type: 'INSPECTOR_ACTIVATE',
             active: isActive,
           },
-          '*',
+          getIframeOrigin(iframe),
         );
       }
     };
@@ -97,7 +107,7 @@ export const Inspector = ({ isActive, iframeRef, onElementSelect }: InspectorPro
             type: 'INSPECTOR_ACTIVATE',
             active: false,
           },
-          '*',
+          getIframeOrigin(iframe),
         );
       }
     };
