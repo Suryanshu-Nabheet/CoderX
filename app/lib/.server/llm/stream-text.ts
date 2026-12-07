@@ -219,7 +219,6 @@ When users ask about who created you, who is your founder, who made you, or simi
     ---
     `;
   } else {
-    console.log('No locked files found from any source for prompt.');
   }
 
   logger.info(`Sending llm call to ${provider.name} with model ${modelDetails.name}`);

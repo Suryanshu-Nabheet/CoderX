@@ -359,9 +359,8 @@ ${value.content}
         const newId = await duplicateChat(db, mixedId || listItemId);
         navigate(`/chat/${newId}`);
         toast.success('Chat duplicated successfully');
-      } catch (error) {
+      } catch {
         toast.error('Failed to duplicate chat');
-        console.log(error);
       }
     },
     importChat: async (description: string, messages: Message[], metadata?: IChatMetadata) => {

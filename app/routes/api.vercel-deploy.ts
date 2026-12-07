@@ -260,7 +260,6 @@ async function vercelDeployAction({ request }: ActionFunctionArgs) {
 
     if (!detectedFramework && sourceFiles) {
       detectedFramework = detectFramework(sourceFiles);
-      console.log('Detected framework from source files:', detectedFramework);
     }
 
     // If no projectId provided, create a new project

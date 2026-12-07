@@ -27,8 +27,6 @@ export interface Chat {
  * @returns A promise that resolves to an array of chats
  */
 export async function getAllChats(db: IDBDatabase): Promise<Chat[]> {
-  console.log(`getAllChats: Using database '${db.name}', version ${db.version}`);
-
   return new Promise((resolve, reject) => {
     try {
       const transaction = db.transaction(['chats'], 'readonly');
@@ -37,7 +35,7 @@ export async function getAllChats(db: IDBDatabase): Promise<Chat[]> {
 
       request.onsuccess = () => {
         const result = request.result || [];
-        console.log(`getAllChats: Found ${result.length} chats in database '${db.name}'`);
+
         resolve(result);
       };
 

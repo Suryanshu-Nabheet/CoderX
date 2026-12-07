@@ -388,7 +388,6 @@ export class GitLabApiService {
       }
 
       if (response.status === 404) {
-        console.log(`Project not found: ${projectPath}`);
         return null;
       }
 

@@ -207,8 +207,6 @@ async function llmCallAction({ request }: ActionFunctionArgs) {
         },
       });
     } catch (error: unknown) {
-      console.log(error);
-
       if (error instanceof Error && error.message?.includes('API key')) {
         throw new Response('Invalid or missing API key', {
           status: 401,

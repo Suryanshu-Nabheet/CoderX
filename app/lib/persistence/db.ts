@@ -28,19 +28,18 @@ async function clearLegacyDatabases(): Promise<void> {
 
       await new Promise<void>((resolve) => {
         deleteRequest.onsuccess = () => {
-          console.log(`Successfully deleted old database: ${dbName}`);
           resolve();
         };
 
         deleteRequest.onerror = () => {
           // Database might not exist, which is fine
-          console.log(`Could not delete database ${dbName} (may not exist)`);
+
           resolve();
         };
 
         deleteRequest.onblocked = () => {
           // Database is in use, skip it
-          console.log(`Database ${dbName} is in use, skipping deletion`);
+
           resolve();
         };
       });
