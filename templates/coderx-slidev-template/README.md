@@ -1,6 +1,6 @@
 # Welcome to [Slidev](https://github.com/slidevjs/slidev)!
 
-[Edit on CoderX ⚡️](https://sli.dev/new)
+[Edit on CoderX](https://sli.dev/new)
 
 To start the slide show:
 

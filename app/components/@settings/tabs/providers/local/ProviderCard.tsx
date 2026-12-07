@@ -51,9 +51,9 @@ function ProviderCard({
 
   return (
     <Card className="border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 shadow-sm">
-      <CardContent className="p-4">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <div className="flex min-w-0 flex-1 items-center gap-3">
+      <CardContent className="!p-4">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-4">
+          <div className="flex min-w-0 flex-wrap items-start gap-3 lg:flex-1">
             <div
               className={classNames(
                 'flex h-10 w-10 shrink-0 items-center justify-center rounded-lg',
@@ -69,7 +69,7 @@ function ProviderCard({
                 )}
               />
             </div>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-[9.5rem] flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-base font-semibold text-coderx-elements-textPrimary">{provider.name}</h3>
                 <span className="rounded-full bg-green-500/10 px-2 py-0.5 text-xs font-medium text-green-500">
@@ -80,10 +80,17 @@ function ProviderCard({
                 {PROVIDER_DESCRIPTIONS[provider.name as keyof typeof PROVIDER_DESCRIPTIONS]}
               </p>
             </div>
+            <div className="ml-auto shrink-0 pt-0.5">
+              <Switch
+                checked={provider.settings.enabled}
+                onCheckedChange={onToggle}
+                aria-label={`Toggle ${provider.name} provider`}
+              />
+            </div>
           </div>
 
           {provider.settings.enabled && (
-            <div className="w-full shrink-0 space-y-1.5 sm:w-[min(420px,42%)]">
+            <div className="w-full space-y-1.5 lg:w-[min(420px,42%)] lg:shrink-0">
               <label className="text-xs font-medium text-coderx-elements-textPrimary">API Endpoint</label>
               {isEditing ? (
                 <input
@@ -127,14 +134,6 @@ function ProviderCard({
               )}
             </div>
           )}
-
-          <div className="shrink-0 self-end sm:self-center">
-            <Switch
-              checked={provider.settings.enabled}
-              onCheckedChange={onToggle}
-              aria-label={`Toggle ${provider.name} provider`}
-            />
-          </div>
         </div>
       </CardContent>
     </Card>

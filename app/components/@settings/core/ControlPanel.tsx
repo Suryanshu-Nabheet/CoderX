@@ -251,24 +251,24 @@ export const ControlPanel = ({ open, onClose }: ControlPanelProps) => {
               </div>
               <div className="relative z-10 flex flex-col h-full">
                 {/* Header */}
-                <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4 dark:border-gray-700">
-                  <div className="flex items-center space-x-4">
+                <div className="flex items-center justify-between gap-2 border-b border-gray-200 px-3 py-4 dark:border-gray-700 sm:gap-4 sm:px-6">
+                  <div className="flex min-w-0 items-center gap-2 sm:gap-4">
                     {(activeTab || showTabManagement) && (
                       <button
                         onClick={handleBack}
-                        className="flex h-8 w-8 items-center justify-center rounded-full bg-transparent"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-transparent"
                       >
                         <ArrowLeft className="h-4 w-4 text-coderx-elements-textSecondary" />
                       </button>
                     )}
-                    <DialogTitle className="text-xl font-semibold text-gray-900 dark:text-white">
+                    <DialogTitle className="truncate text-base font-semibold text-gray-900 dark:text-white sm:text-xl">
                       {showTabManagement ? 'Tab Management' : activeTab ? TAB_LABELS[activeTab] : 'Control Panel'}
                     </DialogTitle>
                   </div>
 
-                  <div className="flex items-center gap-6">
+                  <div className="flex shrink-0 items-center gap-2 sm:gap-6">
                     {/* Avatar and Dropdown */}
-                    <div className="pl-6">
+                    <div className="pl-1 sm:pl-6">
                       <AvatarDropdown onSelectTab={handleTabClick} />
                     </div>
 
