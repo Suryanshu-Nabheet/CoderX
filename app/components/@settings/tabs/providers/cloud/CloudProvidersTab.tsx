@@ -9,42 +9,7 @@ import { toast } from 'react-toastify';
 import { providerBaseUrlEnvKeys } from '~/utils/constants';
 import { TbCloudComputing } from 'react-icons/tb';
 import { Info, Link2 } from 'lucide-react';
-
-// Add type for provider names to ensure type safety
-type ProviderName =
-  | 'AmazonBedrock'
-  | 'Anthropic'
-  | 'Cohere'
-  | 'Deepseek'
-  | 'Github'
-  | 'Google'
-  | 'Groq'
-  | 'HuggingFace'
-  | 'Hyperbolic'
-  | 'Mistral'
-  | 'Moonshot'
-  | 'OpenAI'
-  | 'OpenRouter'
-  | 'Perplexity'
-  | 'Together'
-  | 'xAI';
-
-const PROVIDER_LOGOS: Partial<Record<ProviderName, string>> = {
-  AmazonBedrock: '/icons/AmazonBedrock.svg',
-  Anthropic: '/icons/Anthropic.svg',
-  Cohere: '/icons/Cohere.svg',
-  Deepseek: '/icons/Deepseek.svg',
-  Github: '/icons/GitHub.svg',
-  Google: '/icons/Google.svg',
-  Groq: '/icons/Groq.svg',
-  HuggingFace: '/icons/HuggingFace.svg',
-  Hyperbolic: '/icons/Hyperbolic.svg',
-  Mistral: '/icons/Mistral.svg',
-  Moonshot: '/icons/Moonshot.svg',
-  OpenAI: '/icons/OpenAI.svg',
-  OpenRouter: '/icons/OpenRouter.svg',
-  Perplexity: '/icons/Perplexity.svg',
-};
+import { PROVIDER_LOGOS, type ProviderName } from '~/components/@settings/tabs/providers/providerLogos';
 
 const PROVIDER_DISPLAY_NAMES: Partial<Record<ProviderName, string>> = {
   AmazonBedrock: 'Amazon Bedrock',
@@ -181,7 +146,14 @@ const CloudProvidersTab = () => {
                 <div className="flex items-start gap-2 p-3 sm:gap-3 sm:p-4">
                   {providerLogo && (
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white p-1 sm:h-10 sm:w-10 sm:p-2">
-                      <img src={providerLogo} alt={`${providerLabel} logo`} className="h-full w-full object-contain" />
+                      <img
+                        src={providerLogo}
+                        alt={`${providerLabel} logo`}
+                        className={classNames(
+                          'h-full w-full',
+                          providerName === 'xAI' ? 'object-cover' : 'object-contain',
+                        )}
+                      />
                     </div>
                   )}
 
