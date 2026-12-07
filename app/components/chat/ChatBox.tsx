@@ -63,6 +63,14 @@ interface ChatBoxProps {
 }
 
 export const ChatBox: React.FC<ChatBoxProps> = (props) => {
+  // apiKeys are initialized from cookies in the parent, which the server
+  // cannot see; render the grey state until mounted so hydration matches.
+  const [isMounted, setIsMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   return (
     <div
       className={classNames(
@@ -306,12 +314,12 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
               title="API Configuration & Model Settings"
               className={classNames('transition-colors duration-150', {
                 // Green when API keys are configured
-                'text-emerald-500 hover:text-emerald-600': Object.keys(props.apiKeys).length > 0,
-                'text-emerald-600': Object.keys(props.apiKeys).length > 0 && props.isApiConfigExpanded,
+                'text-emerald-500 hover:text-emerald-600': isMounted && Object.keys(props.apiKeys).length > 0,
+                'text-emerald-600': isMounted && Object.keys(props.apiKeys).length > 0 && props.isApiConfigExpanded,
 
-                // Grey when no API keys are configured
-                'text-gray-500 hover:text-gray-600': Object.keys(props.apiKeys).length === 0,
-                'text-gray-600': Object.keys(props.apiKeys).length === 0 && props.isApiConfigExpanded,
+                // Grey when no API keys are configured (also the pre-mount state)
+                'text-gray-500 hover:text-gray-600': !isMounted || Object.keys(props.apiKeys).length === 0,
+                'text-gray-600': (!isMounted || Object.keys(props.apiKeys).length === 0) && props.isApiConfigExpanded,
               })}
               onClick={() => {
                 props.setIsApiConfigExpanded(!props.isApiConfigExpanded);

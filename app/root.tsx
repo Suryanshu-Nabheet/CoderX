@@ -54,10 +54,6 @@ const inlineThemeCode = stripIndents`
 export function Layout({ children }: { children: React.ReactNode }) {
   const theme = useStore(themeStore);
 
-  useEffect(() => {
-    document.querySelector('html')?.setAttribute('data-theme', theme);
-  }, [theme]);
-
   return (
     <html lang="en" data-theme={theme} suppressHydrationWarning>
       <head>
@@ -109,6 +105,10 @@ export default function App() {
   const theme = useStore(themeStore);
 
   useEffect(() => {
+    document.querySelector('html')?.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
     logStore.logSystem('Application initialized', {
       theme,
       platform: navigator.platform,
@@ -135,9 +135,5 @@ export default function App() {
       });
   }, []);
 
-  return (
-    <Layout>
-      <Outlet />
-    </Layout>
-  );
+  return <Outlet />;
 }
