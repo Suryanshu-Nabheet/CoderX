@@ -2,6 +2,7 @@ import { useStore } from '@nanostores/react';
 import { ClientOnly } from 'remix-utils/client-only';
 import { chatStore } from '~/lib/stores/chat';
 import { classNames } from '~/utils/classNames';
+import { HeaderActionButtons } from './HeaderActionButtons.client';
 import { ChatDescription } from '~/lib/persistence/ChatDescription.client';
 
 export function Header() {
@@ -10,25 +11,38 @@ export function Header() {
   return (
     <header
       className={classNames(
-        'sticky top-0 z-30 flex h-[var(--header-height)] min-h-[var(--header-height)] w-full max-w-5xl shrink-0 items-center border-r border-b rounded-br-xl px-4 backdrop-blur-xl bg-black/30 border-black/20',
+        'sticky top-0 z-30 flex h-[var(--header-height)] min-h-[var(--header-height)] shrink-0 items-center border-b px-4 backdrop-blur-xl bg-black/30 border-black/20',
         {
           'border-transparent': !chat.started,
           'border-coderx-elements-borderColor': chat.started,
         },
       )}
     >
-      <a href="/" aria-label="CoderX home" className="z-logo flex shrink-0 items-center">
-        <img src="/logo.png" alt="CoderX" className="h-6 w-auto object-contain" />
-      </a>
+      <div className="flex items-center gap-3 z-logo text-coderx-elements-textPrimary">
+        <div className="flex items-center gap-2">
+          <a href="/" className="flex items-center cursor-pointer">
+            <img src="/logo.png" alt="CoderX Logo" className="h-6 w-auto object-contain" />
+          </a>
+        </div>
+      </div>
 
-      {chat.started && (
-        <span className="min-w-0 flex-1 truncate px-4 text-center text-coderx-elements-textPrimary">
-          <ClientOnly>{() => <ChatDescription />}</ClientOnly>
-        </span>
+      {chat.started && ( // Display ChatDescription and HeaderActionButtons only when the chat has started.
+        <>
+          <span className="flex-1 px-4 truncate text-center text-coderx-elements-textPrimary">
+            <ClientOnly>{() => <ChatDescription />}</ClientOnly>
+          </span>
+          <ClientOnly>
+            {() => (
+              <div className="">
+                <HeaderActionButtons chatStarted={chat.started} />
+              </div>
+            )}
+          </ClientOnly>
+        </>
       )}
 
       {/* Social Media Links */}
-      <nav className="ml-auto flex shrink-0 items-center gap-2" aria-label="CoderX links">
+      <nav className="flex items-center gap-2 ml-auto" aria-label="CoderX links">
         <a
           href="https://www.linkedin.com/in/suryanshu-nabheet/"
           target="_blank"
