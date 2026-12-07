@@ -11,7 +11,7 @@ export function Header() {
   return (
     <header
       className={classNames(
-        'sticky top-0 z-30 flex h-[var(--header-height)] min-h-[var(--header-height)] shrink-0 items-center border-b px-4 backdrop-blur-xl bg-black/30 border-black/20',
+        'fixed top-0 left-0 right-0 z-30 flex h-[var(--header-height)] min-h-[var(--header-height)] shrink-0 items-center border-b px-4 backdrop-blur-xl bg-black/30 border-black/20',
         {
           'border-transparent': !chat.started,
           'border-coderx-elements-borderColor': chat.started,

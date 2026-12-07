@@ -42,7 +42,7 @@ export const loader = () => json({});
  */
 export default function Index() {
   return (
-    <div className="flex flex-col h-full w-full bg-coderx-elements-background-depth-1">
+    <div className="flex flex-col h-full w-full pt-[var(--header-height)] bg-coderx-elements-background-depth-1">
       <BackgroundRays />
       <Header />
       <ClientOnly fallback={<BaseChat />}>{() => <Chat />}</ClientOnly>
