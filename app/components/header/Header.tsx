@@ -10,7 +10,7 @@ export function Header() {
   return (
     <header
       className={classNames(
-        'sticky top-0 z-30 mx-auto flex h-[var(--header-height)] min-h-[var(--header-height)] w-full max-w-5xl shrink-0 items-center border-x border-b rounded-b-xl px-3 backdrop-blur-xl bg-black/30 border-black/20 sm:px-4',
+        'sticky top-0 z-30 flex h-[var(--header-height)] min-h-[var(--header-height)] w-full max-w-5xl shrink-0 items-center border-r border-b rounded-br-xl px-4 backdrop-blur-xl bg-black/30 border-black/20',
         {
           'border-transparent': !chat.started,
           'border-coderx-elements-borderColor': chat.started,
@@ -28,7 +28,7 @@ export function Header() {
       )}
 
       {/* Social Media Links */}
-      <nav className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2" aria-label="CoderX links">
+      <nav className="ml-auto flex shrink-0 items-center gap-2" aria-label="CoderX links">
         <a
           href="https://www.linkedin.com/in/suryanshu-nabheet/"
           target="_blank"
