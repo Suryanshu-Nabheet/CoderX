@@ -36,6 +36,10 @@ export const Inspector = ({ isActive, iframeRef, onElementSelect }: InspectorPro
 
     // Listen for messages from the iframe
     const handleMessage = (event: MessageEvent) => {
+      if (event.source !== iframe.contentWindow) {
+        return;
+      }
+
       if (event.data.type === 'INSPECTOR_HOVER') {
         const elementInfo = event.data.elementInfo;
 
