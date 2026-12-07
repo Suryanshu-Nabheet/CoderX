@@ -120,8 +120,18 @@ export class ActionRunner {
     });
 
     this.#currentExecutionPromise.then(() => {
-      this.#updateAction(actionId, { status: 'running' });
+      if (!abortController.signal.aborted) {
+        this.#updateAction(actionId, { status: 'running' });
+      }
     });
+  }
+
+  abortAllActions() {
+    for (const action of Object.values(this.actions.get())) {
+      if (action.status === 'pending' || action.status === 'running') {
+        action.abort();
+      }
+    }
   }
 
   async runAction(data: ActionCallbackData, isStreaming: boolean = false) {
@@ -157,6 +167,11 @@ export class ActionRunner {
 
   async #executeAction(actionId: string, isStreaming: boolean = false) {
     const action = this.actions.get()[actionId];
+
+    if (action.abortSignal.aborted) {
+      this.#updateAction(actionId, { status: 'aborted' });
+      return;
+    }
 
     this.#updateAction(actionId, { status: 'running' });
 
@@ -406,6 +421,14 @@ export class ActionRunner {
     // Create a new terminal specifically for the build
     const buildProcess = await webcontainer.spawn('npm', ['run', 'build']);
 
+    const abortBuild = () => buildProcess.kill();
+
+    if (action.abortSignal.aborted) {
+      abortBuild();
+    } else {
+      action.abortSignal.addEventListener('abort', abortBuild, { once: true });
+    }
+
     let output = '';
     buildProcess.output.pipeTo(
       new WritableStream({
@@ -416,6 +439,8 @@ export class ActionRunner {
     );
 
     const exitCode = await buildProcess.exit;
+
+    action.abortSignal.removeEventListener('abort', abortBuild);
 
     if (exitCode !== 0) {
       // Trigger build failed alert
