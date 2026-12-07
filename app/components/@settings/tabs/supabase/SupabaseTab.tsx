@@ -217,7 +217,9 @@ export default function SupabaseTab() {
     fetchProjects();
   }, [connection.user, connection.token]);
 
-  const handleConnect = async () => {
+  const handleConnect = async (event: React.FormEvent) => {
+    event.preventDefault();
+
     if (!tokenInput) {
       toast.error('Please enter a Supabase access token');
       return;
@@ -610,20 +612,20 @@ export default function SupabaseTab() {
     <div className="space-y-6">
       {/* Header */}
       <motion.div
-        className="flex items-center justify-between gap-2"
+        className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
       >
-        <div className="flex items-center gap-2">
-          <div className="text-[#3ECF8E]">
+        <div className="flex min-w-0 items-center gap-2">
+          <div className="shrink-0 text-[#3ECF8E]">
             <SupabaseLogo />
           </div>
-          <h2 className="text-lg font-medium text-coderx-elements-textPrimary dark:text-coderx-elements-textPrimary">
+          <h2 className="min-w-0 break-words text-lg font-medium text-coderx-elements-textPrimary dark:text-coderx-elements-textPrimary">
             Supabase Integration
           </h2>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 sm:justify-end">
           {connection.user && (
             <Button
               onClick={testConnection}
@@ -675,7 +677,7 @@ export default function SupabaseTab() {
               <div className="i-ph:spinner-gap w-5 h-5 animate-spin text-blue-600 dark:text-blue-400" />
             )}
             <span
-              className={classNames('text-sm font-medium', {
+              className={classNames('min-w-0 break-words text-sm font-medium', {
                 'text-green-800 dark:text-green-200': connectionTest.status === 'success',
                 'text-red-800 dark:text-red-200': connectionTest.status === 'error',
                 'text-blue-800 dark:text-blue-200': connectionTest.status === 'testing',
@@ -697,28 +699,44 @@ export default function SupabaseTab() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
       >
-        <div className="p-6 space-y-6">
+        <div className="space-y-5 p-4 sm:space-y-6 sm:p-6">
           {!connection.user ? (
-            <div className="space-y-4">
-              <div className="text-xs text-coderx-elements-textSecondary bg-coderx-elements-background-depth-1 dark:bg-coderx-elements-background-depth-1 p-3 rounded-lg mb-4">
-                <p className="flex items-center gap-1 mb-1">
-                  <span className="i-ph:lightbulb w-3.5 h-3.5 text-coderx-elements-icon-success dark:text-coderx-elements-icon-success" />
+            <form onSubmit={handleConnect} className="space-y-4">
+              <div className="rounded-lg bg-coderx-elements-background-depth-1 p-3 text-xs text-coderx-elements-textSecondary">
+                <p className="mb-1 break-words leading-relaxed [overflow-wrap:anywhere]">
+                  <span
+                    aria-hidden="true"
+                    className="i-ph:lightbulb mr-1 inline-block h-3.5 w-3.5 align-text-bottom text-coderx-elements-icon-success"
+                  />
                   <span className="font-medium">Tip:</span> You can also set the{' '}
-                  <code className="px-1 py-0.5 bg-coderx-elements-background-depth-2 dark:bg-coderx-elements-background-depth-2 rounded">
-                    VITE_SUPABASE_ACCESS_TOKEN
+                  <code className="rounded bg-coderx-elements-background-depth-2 px-1 py-0.5 [overflow-wrap:anywhere]">
+                    VITE_
+                    <wbr />
+                    SUPABASE_
+                    <wbr />
+                    ACCESS_
+                    <wbr />
+                    TOKEN
                   </code>{' '}
                   environment variable to connect automatically.
                 </p>
               </div>
 
               <div>
-                <label className="block text-sm text-coderx-elements-textSecondary mb-2">Access Token</label>
+                <label
+                  htmlFor="supabase-access-token"
+                  className="mb-2 block text-sm text-coderx-elements-textSecondary"
+                >
+                  Access Token
+                </label>
                 <input
                   type="password"
+                  id="supabase-access-token"
                   value={tokenInput}
                   onChange={(e) => setTokenInput(e.target.value)}
                   disabled={connecting}
-                  placeholder="Enter your Supabase access token"
+                  required
+                  placeholder="Enter your Supabase token"
                   className={classNames(
                     'w-full px-3 py-2 rounded-lg text-sm',
                     'bg-coderx-elements-background-depth-1',
@@ -728,7 +746,7 @@ export default function SupabaseTab() {
                     'disabled:opacity-50',
                   )}
                 />
-                <div className="mt-2 text-sm text-coderx-elements-textSecondary">
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-coderx-elements-textSecondary">
                   <a
                     href="https://supabase.com/dashboard/account/tokens"
                     target="_blank"
@@ -741,60 +759,61 @@ export default function SupabaseTab() {
                 </div>
               </div>
 
-              <button
-                onClick={handleConnect}
-                disabled={connecting || !tokenInput}
-                className={classNames(
-                  'px-4 py-2 rounded-lg text-sm flex items-center gap-2',
-                  'bg-[#303030] text-white',
-                  '',
-                  'disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200',
-                  'transform active:scale-95',
-                )}
-              >
-                {connecting ? (
-                  <>
-                    <div className="i-ph:spinner-gap animate-spin" />
-                    Connecting...
-                  </>
-                ) : (
-                  <>
-                    <div className="i-ph:plug-charging w-4 h-4" />
-                    Connect
-                  </>
-                )}
-              </button>
-            </div>
+              <div className="flex flex-col gap-3 border-t border-coderx-elements-borderColor pt-4 sm:flex-row sm:justify-end">
+                <button
+                  type="submit"
+                  disabled={connecting || !tokenInput.trim()}
+                  className={classNames(
+                    'min-h-11 w-full justify-center px-4 py-2 rounded-lg text-sm flex items-center gap-2 sm:w-auto',
+                    'bg-[#303030] text-white',
+                    'disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200',
+                    'transform active:scale-95',
+                  )}
+                >
+                  {connecting ? (
+                    <>
+                      <div className="i-ph:spinner-gap animate-spin" />
+                      Connecting...
+                    </>
+                  ) : (
+                    <>
+                      <div className="i-ph:plug-charging w-4 h-4" />
+                      Connect
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
           ) : (
             <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <button
-                    onClick={handleDisconnect}
-                    className={classNames(
-                      'px-4 py-2 rounded-lg text-sm flex items-center gap-2',
-                      'bg-red-500 text-white',
-                      '',
-                    )}
-                  >
-                    <div className="i-ph:plug w-4 h-4" />
-                    Disconnect
-                  </button>
-                  <span className="text-sm text-coderx-elements-textSecondary flex items-center gap-1">
-                    <div className="i-ph:check-circle w-4 h-4 text-green-500" />
-                    Connected to Supabase
-                  </span>
-                </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  onClick={handleDisconnect}
+                  className={classNames(
+                    'px-4 py-2 rounded-lg text-sm flex items-center gap-2',
+                    'bg-red-500 text-white',
+                    '',
+                  )}
+                >
+                  <div className="i-ph:plug w-4 h-4" />
+                  Disconnect
+                </button>
+                <span className="flex items-center gap-1 text-sm text-coderx-elements-textSecondary">
+                  <div className="i-ph:check-circle w-4 h-4 text-green-500" />
+                  Connected to Supabase
+                </span>
               </div>
 
               {connection.user && (
                 <div className="space-y-4">
-                  <div className="flex items-center gap-4 p-4 bg-coderx-elements-background-depth-1 dark:bg-coderx-elements-background-depth-1 rounded-lg">
+                  <div className="flex flex-wrap items-center gap-4 rounded-lg bg-coderx-elements-background-depth-1 p-4 dark:bg-coderx-elements-background-depth-1">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
                       <div className="i-ph:user w-6 h-6 text-white" />
                     </div>
-                    <div className="flex-1">
-                      <h4 className="text-sm font-medium text-coderx-elements-textPrimary">{connection.user.email}</h4>
+                    <div className="min-w-0 flex-1">
+                      <h4 className="break-all text-sm font-medium text-coderx-elements-textPrimary">
+                        {connection.user.email}
+                      </h4>
                       <p className="text-sm text-coderx-elements-textSecondary">
                         {connection.user.role} • Member since{' '}
                         {new Date(connection.user.created_at).toLocaleDateString()}
