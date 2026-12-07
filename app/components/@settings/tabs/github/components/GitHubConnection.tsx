@@ -71,7 +71,13 @@ export function GitHubConnection({ connectionTest, onTestConnection }: GitHubCon
               <span className="min-w-0 flex-1">
                 <span className="font-medium">Tip:</span> You can also set the{' '}
                 <code className="break-words rounded bg-coderx-elements-background-depth-2 px-1 py-0.5 dark:bg-coderx-elements-background-depth-2">
-                  VITE_<wbr />GITHUB_<wbr />ACCESS_<wbr />TOKEN
+                  VITE_
+                  <wbr />
+                  GITHUB_
+                  <wbr />
+                  ACCESS_
+                  <wbr />
+                  TOKEN
                 </code>{' '}
                 environment variable to connect automatically.
               </span>
@@ -79,7 +85,15 @@ export function GitHubConnection({ connectionTest, onTestConnection }: GitHubCon
             <p>
               For fine-grained tokens, also set{' '}
               <code className="break-words rounded bg-coderx-elements-background-depth-2 px-1 py-0.5 dark:bg-coderx-elements-background-depth-2">
-                VITE_<wbr />GITHUB_<wbr />TOKEN_<wbr />TYPE=<wbr />fine-grained
+                VITE_
+                <wbr />
+                GITHUB_
+                <wbr />
+                TOKEN_
+                <wbr />
+                TYPE=
+                <wbr />
+                fine-grained
               </code>
             </p>
           </div>
@@ -88,10 +102,14 @@ export function GitHubConnection({ connectionTest, onTestConnection }: GitHubCon
         <form onSubmit={handleConnect} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             <div>
-              <label className="block text-sm text-coderx-elements-textSecondary dark:text-coderx-elements-textSecondary mb-2">
+              <label
+                htmlFor="github-token-type"
+                className="mb-2 block text-sm text-coderx-elements-textSecondary dark:text-coderx-elements-textSecondary"
+              >
                 Token Type
               </label>
               <select
+                id="github-token-type"
                 value={tokenType}
                 onChange={(e) => setTokenType(e.target.value as 'classic' | 'fine-grained')}
                 disabled={isConnecting || isConnected}
@@ -104,23 +122,25 @@ export function GitHubConnection({ connectionTest, onTestConnection }: GitHubCon
                   'disabled:opacity-50',
                 )}
               >
-                <option value="classic">Personal Access Token (Classic)</option>
+                <option value="classic">Classic token</option>
                 <option value="fine-grained">Fine-grained Token</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-sm text-coderx-elements-textSecondary dark:text-coderx-elements-textSecondary mb-2">
+              <label
+                htmlFor="github-access-token"
+                className="mb-2 block text-sm text-coderx-elements-textSecondary dark:text-coderx-elements-textSecondary"
+              >
                 {tokenType === 'classic' ? 'Personal Access Token' : 'Fine-grained Token'}
               </label>
               <input
+                id="github-access-token"
                 type="password"
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
                 disabled={isConnecting || isConnected}
-                placeholder={`Enter your GitHub ${
-                  tokenType === 'classic' ? 'personal access token' : 'fine-grained token'
-                }`}
+                placeholder="Enter your GitHub token"
                 className={classNames(
                   'w-full px-3 py-2 rounded-lg text-sm',
                   'bg-coderx-elements-background-depth-1',
@@ -161,9 +181,8 @@ export function GitHubConnection({ connectionTest, onTestConnection }: GitHubCon
                 type="submit"
                 disabled={isConnecting || !token.trim()}
                 className={classNames(
-                  'px-4 py-2 rounded-lg text-sm flex items-center gap-2',
+                  'flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm sm:w-auto',
                   'bg-[#303030] text-white',
-                  '',
                   'disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200',
                   'transform active:scale-95',
                 )}
