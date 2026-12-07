@@ -31,6 +31,6 @@ export const PROVIDER_LOGOS: Partial<Record<ProviderName, string>> = {
   OpenAI: '/icons/OpenAI.svg',
   OpenRouter: '/icons/OpenRouter.svg',
   Perplexity: '/icons/Perplexity.svg',
-  Together: '/icons/Together.png',
-  xAI: '/icons/xAI.webp',
+  Together: '/icons/Together.svg',
+  xAI: '/icons/XAI.svg',
 };
