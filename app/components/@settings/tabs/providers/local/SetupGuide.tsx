@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from '~/components/ui/Button';
 import { Card, CardContent, CardHeader } from '~/components/ui/Card';
+import { PROVIDER_LOGOS } from '~/components/@settings/tabs/providers/providerLogos';
 import {
   Cpu,
   Server,
@@ -651,7 +652,12 @@ function SetupGuide({ onBack }: { onBack: () => void }) {
                 </div>
                 <div className="p-3 rounded-lg bg-coderx-elements-background-depth-3">
                   <div className="flex items-center gap-2 mb-1">
-                    <Server className="w-4 h-4 text-red-500" />
+                    <img
+                      src={PROVIDER_LOGOS.Together}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-4 w-4 rounded-sm bg-white object-contain p-0.5"
+                    />
                     <span className="font-medium text-coderx-elements-textPrimary">Together AI</span>
                   </div>
                   <p className="text-xs text-coderx-elements-textSecondary">Fast inference with open-source models</p>
