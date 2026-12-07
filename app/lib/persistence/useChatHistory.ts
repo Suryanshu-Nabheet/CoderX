@@ -407,9 +407,13 @@ ${value.content}
 
 function navigateChat(nextId: string) {
   /**
-   * FIXME: Using the intended navigate function causes a rerender for <Chat /> that breaks the app.
+   * Deliberately uses history.replaceState instead of the router's navigate().
    *
-   * `navigate(`/chat/${nextId}`, { replace: true });`
+   * ChatImpl is keyed by location.pathname in Chat.client.tsx, so a router
+   * navigation to /chat/<nextId> would remount the chat. This runs right
+   * after the first message is saved, mid-send, and remounting there loses
+   * the in-flight stream. replaceState updates the URL silently; the router
+   * picks up the new pathname on the next navigation or a full reload.
    */
   const url = new URL(window.location.href);
   url.pathname = `/chat/${nextId}`;
