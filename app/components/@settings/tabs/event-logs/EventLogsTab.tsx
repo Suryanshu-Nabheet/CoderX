@@ -150,11 +150,11 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
     if (log.category === 'provider') {
       return (
         <div className="mt-3 flex min-w-0 flex-col gap-3">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 p-2 text-xs text-coderx-elements-textSecondary">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md bg-coderx-elements-background-depth-2 p-2 text-xs text-coderx-elements-textSecondary">
             <span className="font-semibold text-coderx-elements-textPrimary">Model:</span> {details.model}
-            <span className="text-coderx-elements-borderColor mx-1">|</span>
+            <span className="mx-1 text-coderx-elements-textTertiary">|</span>
             <span className="font-semibold text-coderx-elements-textPrimary">Tokens:</span> {details.totalTokens}
-            <span className="text-coderx-elements-borderColor mx-1">|</span>
+            <span className="mx-1 text-coderx-elements-textTertiary">|</span>
             <span className="font-semibold text-coderx-elements-textPrimary">Duration:</span> {details.duration}ms
           </div>
           {details.prompt && (
@@ -162,7 +162,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
               <div className="text-xs font-medium text-coderx-elements-textSecondary uppercase tracking-wider">
                 Prompt
               </div>
-              <pre className="max-w-full break-words rounded-md border border-coderx-elements-borderColor bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
+              <pre className="max-w-full break-words rounded-md bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
                 {details.prompt}
               </pre>
             </div>
@@ -172,7 +172,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
               <div className="text-xs font-medium text-coderx-elements-textSecondary uppercase tracking-wider">
                 Response
               </div>
-              <pre className="max-w-full break-words rounded-md border border-coderx-elements-borderColor bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
+              <pre className="max-w-full break-words rounded-md bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
                 {details.response}
               </pre>
             </div>
@@ -184,16 +184,16 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
     if (log.category === 'api') {
       return (
         <div className="mt-3 flex min-w-0 flex-col gap-3">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 p-2 text-xs text-coderx-elements-textSecondary">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md bg-coderx-elements-background-depth-2 p-2 text-xs text-coderx-elements-textSecondary">
             <span className={classNames('font-bold', details.method === 'GET' ? 'text-green-500' : 'text-blue-500')}>
               {details.method}
             </span>
-            <span className="text-coderx-elements-borderColor mx-1">|</span>
+            <span className="mx-1 text-coderx-elements-textTertiary">|</span>
             <span className="font-semibold text-coderx-elements-textPrimary">Status:</span> {details.statusCode}
-            <span className="text-coderx-elements-borderColor mx-1">|</span>
+            <span className="mx-1 text-coderx-elements-textTertiary">|</span>
             <span className="font-semibold text-coderx-elements-textPrimary">Duration:</span> {details.duration}ms
           </div>
-          <div className="max-w-full break-all rounded-md border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 p-2 font-mono text-xs text-coderx-elements-textSecondary">
+          <div className="max-w-full break-all rounded-md bg-coderx-elements-background-depth-2 p-2 font-mono text-xs text-coderx-elements-textSecondary">
             {details.url}
           </div>
           {details.request && (
@@ -201,7 +201,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
               <div className="text-xs font-medium text-coderx-elements-textSecondary uppercase tracking-wider">
                 Request
               </div>
-              <pre className="max-w-full break-words rounded-md border border-coderx-elements-borderColor bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
+              <pre className="max-w-full break-words rounded-md bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
                 {JSON.stringify(details.request, null, 2)}
               </pre>
             </div>
@@ -211,7 +211,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
               <div className="text-xs font-medium text-coderx-elements-textSecondary uppercase tracking-wider">
                 Response
               </div>
-              <pre className="max-w-full break-words rounded-md border border-coderx-elements-borderColor bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
+              <pre className="max-w-full break-words rounded-md bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
                 {JSON.stringify(details.response, null, 2)}
               </pre>
             </div>
@@ -219,7 +219,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
           {details.error && (
             <div className="flex flex-col gap-1.5">
               <div className="text-xs font-medium text-red-500 uppercase tracking-wider">Error</div>
-              <pre className="max-w-full break-words rounded-md border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-500 whitespace-pre-wrap [overflow-wrap:anywhere]">
+              <pre className="max-w-full break-words rounded-md bg-red-500/10 p-3 text-xs text-red-500 whitespace-pre-wrap [overflow-wrap:anywhere]">
                 {JSON.stringify(details.error, null, 2)}
               </pre>
             </div>
@@ -229,7 +229,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
     }
 
     return (
-      <pre className="mt-3 max-w-full break-words rounded-md border border-coderx-elements-borderColor bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
+      <pre className="mt-3 max-w-full break-words rounded-md bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
         {JSON.stringify(details, null, 2)}
       </pre>
     );
@@ -238,8 +238,8 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
   return (
     <article
       className={classNames(
-        'min-w-0 rounded-xl border border-coderx-elements-borderColor p-3 transition-colors sm:p-4',
-        'bg-coderx-elements-background-depth-2 hover:border-coderx-elements-borderColorActive',
+        'min-w-0 rounded-xl p-3 transition-colors sm:p-4',
+        'bg-coderx-elements-background-depth-2 hover:bg-coderx-elements-background-depth-3',
       )}
     >
       <div className="flex min-w-0 items-start gap-2.5 sm:gap-3">
@@ -278,7 +278,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
                 type="button"
                 onClick={() => setLocalExpanded(!localExpanded)}
                 aria-expanded={localExpanded}
-                className="inline-flex min-h-7 items-center gap-1.5 rounded-md border border-coderx-elements-borderColor bg-coderx-elements-background-depth-3 px-2 text-[11px] font-medium text-coderx-elements-textSecondary transition-colors hover:border-coderx-elements-borderColorActive hover:text-coderx-elements-textPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
+                className="inline-flex min-h-7 items-center gap-1.5 rounded-md bg-transparent px-1.5 text-[11px] font-medium text-coderx-elements-textSecondary transition-colors hover:bg-coderx-elements-background-depth-3 hover:text-coderx-elements-textPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
               >
                 <ChevronRight
                   className={classNames('h-3.5 w-3.5 transition-transform', localExpanded ? 'rotate-90' : '')}
@@ -321,8 +321,8 @@ const ExportButton = ({ exportFormats }: { exportFormats: ExportFormat[] }) => {
         type="button"
         onClick={() => setIsOpen(true)}
         className={classNames(
-          'flex min-h-10 items-center gap-2 rounded-lg border border-coderx-elements-borderColor px-3 py-2 text-sm font-medium text-coderx-elements-textPrimary transition-colors hover:bg-coderx-elements-background-depth-3',
-          'bg-coderx-elements-background-depth-2',
+          'flex min-h-10 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-coderx-elements-textPrimary transition-colors',
+          'bg-transparent hover:bg-coderx-elements-background-depth-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40',
         )}
       >
         <Download className="h-4 w-4 text-coderx-elements-textSecondary" aria-hidden="true" />
@@ -343,7 +343,7 @@ const ExportButton = ({ exportFormats }: { exportFormats: ExportFormat[] }) => {
                 key={format.id}
                 onClick={() => handleFormatClick(format.handler)}
                 className={classNames(
-                  'flex w-full items-center gap-3 rounded-lg border border-coderx-elements-borderColor',
+                  'flex w-full items-center gap-3 rounded-lg',
                   'bg-coderx-elements-background-depth-2 px-4 py-3 text-left text-sm text-coderx-elements-textPrimary transition-colors hover:bg-coderx-elements-background-depth-3',
                 )}
               >
@@ -835,7 +835,7 @@ export function EventLogsTab() {
 
   return (
     <div className="flex h-full min-w-0 flex-col gap-4 sm:gap-5">
-      <section className="rounded-xl border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 p-3 sm:p-4">
+      <section className="flex flex-col gap-3 py-1">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <DropdownMenu.Root>
             <DropdownMenu.Trigger asChild>
@@ -843,10 +843,10 @@ export function EventLogsTab() {
                 type="button"
                 aria-label={`Filter event logs by type. Current filter: ${selectedLevelOption?.label || 'All Types'}`}
                 className={classNames(
-                  'flex min-h-10 min-w-[8.75rem] items-center justify-between gap-2 rounded-lg border border-coderx-elements-borderColor px-3 py-2 text-sm font-medium text-coderx-elements-textPrimary transition-colors',
-                  'bg-coderx-elements-background-depth-3 hover:border-coderx-elements-borderColorActive',
+                  'flex min-h-10 min-w-[8.75rem] items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-medium text-coderx-elements-textPrimary transition-colors',
+                  'bg-coderx-elements-background-depth-2 hover:bg-coderx-elements-background-depth-3',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50',
-                  'data-[state=open]:border-blue-500/50 data-[state=open]:ring-2 data-[state=open]:ring-blue-500/20',
+                  'data-[state=open]:bg-coderx-elements-background-depth-3',
                 )}
               >
                 <span className="flex min-w-0 items-center gap-2">
@@ -865,7 +865,7 @@ export function EventLogsTab() {
 
             <DropdownMenu.Portal>
               <DropdownMenu.Content
-                className="z-[10001] max-h-[70vh] min-w-[11rem] overflow-y-auto rounded-xl border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 p-1.5 shadow-2xl outline-none"
+                className="z-[10001] max-h-[70vh] min-w-[11rem] overflow-y-auto rounded-xl bg-coderx-elements-background-depth-2 p-1.5 shadow-xl outline-none"
                 sideOffset={8}
                 align="start"
                 side="bottom"
@@ -901,8 +901,8 @@ export function EventLogsTab() {
               onClick={handleRefresh}
               disabled={isRefreshing}
               className={classNames(
-                'flex min-h-10 items-center gap-2 rounded-lg border border-coderx-elements-borderColor px-3 py-2 text-sm font-medium text-coderx-elements-textPrimary transition-colors hover:bg-coderx-elements-background-depth-3 disabled:cursor-wait disabled:opacity-70',
-                'bg-coderx-elements-background-depth-2',
+                'flex min-h-10 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-coderx-elements-textPrimary transition-colors hover:bg-coderx-elements-background-depth-3 disabled:cursor-wait disabled:opacity-70',
+                'bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40',
               )}
             >
               <RefreshCw
@@ -915,7 +915,7 @@ export function EventLogsTab() {
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-coderx-elements-borderColor pt-3">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
           <div className="flex items-center gap-2 whitespace-nowrap">
             <Switch
               aria-label="Show timestamps"
@@ -957,9 +957,9 @@ export function EventLogsTab() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className={classNames(
-              'min-h-11 w-full rounded-xl border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 px-4 py-2 pl-10',
+              'min-h-11 w-full rounded-xl border-0 bg-coderx-elements-background-depth-2 px-4 py-2 pl-10',
               'text-coderx-elements-textPrimary placeholder-coderx-elements-textTertiary',
-              'focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20',
+              'focus:outline-none focus:ring-2 focus:ring-blue-500/30',
             )}
           />
           <div aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2">
@@ -992,8 +992,8 @@ export function EventLogsTab() {
         {filteredLogs.length === 0 ? (
           <div
             className={classNames(
-              'flex min-h-48 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-coderx-elements-borderColor',
-              'bg-coderx-elements-background-depth-2 p-6 text-center sm:p-8',
+              'flex min-h-48 flex-col items-center justify-center gap-3 rounded-xl p-6 text-center sm:p-8',
+              'bg-coderx-elements-background-depth-2',
             )}
           >
             <ClipboardList className="h-8 w-8 text-coderx-elements-textTertiary" />
