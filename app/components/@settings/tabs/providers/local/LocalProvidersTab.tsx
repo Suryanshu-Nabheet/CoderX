@@ -332,19 +332,19 @@ export default function LocalProvidersTab() {
 
   return (
     <ErrorBoundary>
-      <div className="space-y-5">
+      <div className="space-y-4 sm:space-y-5">
         {/* Header */}
         <div className="flex flex-col gap-4 border-b border-coderx-elements-borderColor pb-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4">
+          <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 ring-1 ring-blue-500/25">
               <Cpu className="h-5 w-5 text-blue-500" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h2 className="text-lg font-semibold text-coderx-elements-textPrimary">Local AI Providers</h2>
               <p className="text-sm text-coderx-elements-textSecondary">Configure and manage your local AI models</p>
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium text-coderx-elements-textSecondary">Enable All</span>
               <Switch
@@ -353,7 +353,7 @@ export default function LocalProvidersTab() {
                 aria-label="Toggle all local providers"
               />
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
@@ -394,8 +394,8 @@ export default function LocalProvidersTab() {
         {/* Ollama Models Section */}
         {ollamaProvider?.settings.enabled && (
           <Card className="border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2">
-            <CardHeader className="p-4 pb-3">
-              <div className="flex items-center justify-between">
+            <CardHeader className="!p-4 !pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <PackageOpen className="w-5 h-5 text-blue-500" />
                   <h3 className="text-lg font-semibold text-coderx-elements-textPrimary">Installed Models</h3>
@@ -405,7 +405,7 @@ export default function LocalProvidersTab() {
                   size="sm"
                   onClick={fetchOllamaModels}
                   disabled={isLoadingModels}
-                  className="bg-transparent"
+                  className="ml-auto shrink-0 bg-transparent"
                 >
                   {isLoadingModels ? (
                     <Loader2 className="w-4 h-4 animate-spin mr-2" />
@@ -416,7 +416,7 @@ export default function LocalProvidersTab() {
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="space-y-3 px-4 pb-4 pt-0">
+            <CardContent className="space-y-3 !px-4 !pb-4 !pt-0">
               {isLoadingModels ? (
                 <div className="space-y-4">
                   {Array.from({ length: 3 }).map((_, i) => (
@@ -480,8 +480,8 @@ export default function LocalProvidersTab() {
         {/* LM Studio Models Section */}
         {lmStudioProvider?.settings.enabled && (
           <Card className="border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2">
-            <CardHeader className="p-4 pb-3">
-              <div className="flex items-center justify-between">
+            <CardHeader className="!p-4 !pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <Monitor className="w-5 h-5 text-blue-500" />
                   <h3 className="text-lg font-semibold text-coderx-elements-textPrimary">Available Models</h3>
@@ -491,7 +491,7 @@ export default function LocalProvidersTab() {
                   size="sm"
                   onClick={() => fetchLMStudioModels(lmStudioProvider.settings.baseUrl!)}
                   disabled={isLoadingLMStudioModels}
-                  className="bg-coderx-elements-background-depth-1 border-coderx-elements-borderColor transition-all"
+                  className="ml-auto shrink-0 bg-coderx-elements-background-depth-1 border-coderx-elements-borderColor transition-all"
                 >
                   {isLoadingLMStudioModels ? (
                     <Loader2 className="w-4 h-4 animate-spin mr-2" />
@@ -502,7 +502,7 @@ export default function LocalProvidersTab() {
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="space-y-3 px-4 pb-4 pt-0">
+            <CardContent className="space-y-3 !px-4 !pb-4 !pt-0">
               {isLoadingLMStudioModels ? (
                 <div className="space-y-4">
                   {Array.from({ length: 3 }).map((_, i) => (
@@ -544,7 +544,7 @@ export default function LocalProvidersTab() {
                       key={model.id}
                       className="border border-coderx-elements-borderColor bg-coderx-elements-background-depth-3"
                     >
-                      <CardContent className="p-4">
+                      <CardContent className="!p-4">
                         <div className="space-y-2.5">
                           <div className="flex flex-wrap items-center gap-2">
                             <h4 className="truncate text-sm font-medium font-mono text-coderx-elements-textPrimary">
@@ -582,7 +582,7 @@ export default function LocalProvidersTab() {
 
         {filteredProviders.length === 0 && (
           <Card className="bg-coderx-elements-background-depth-2">
-            <CardContent className="p-8 text-center">
+            <CardContent className="!p-8 text-center">
               <Server className="w-16 h-16 mx-auto text-coderx-elements-textTertiary mb-4" />
               <h3 className="text-lg font-medium text-coderx-elements-textPrimary mb-2">
                 No Local Providers Available

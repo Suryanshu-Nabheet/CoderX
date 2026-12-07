@@ -60,28 +60,33 @@ export function GitHubConnection({ connectionTest, onTestConnection }: GitHubCon
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2 }}
     >
-      <div className="p-6 space-y-6">
+      <div className="p-4 space-y-5 sm:p-6 sm:space-y-6">
         {!isConnected && (
           <div className="text-xs text-coderx-elements-textSecondary bg-coderx-elements-background-depth-1 dark:bg-coderx-elements-background-depth-1 p-3 rounded-lg mb-4">
-            <p className="flex items-center gap-1 mb-1">
-              <span className="i-ph:lightbulb w-3.5 h-3.5 text-coderx-elements-icon-success dark:text-coderx-elements-icon-success" />
-              <span className="font-medium">Tip:</span> You can also set the{' '}
-              <code className="px-1 py-0.5 bg-coderx-elements-background-depth-2 dark:bg-coderx-elements-background-depth-2 rounded">
-                VITE_GITHUB_ACCESS_TOKEN
-              </code>{' '}
-              environment variable to connect automatically.
+            <p className="mb-1 flex items-start gap-1.5">
+              <span
+                aria-hidden="true"
+                className="i-ph:lightbulb mt-0.5 h-3.5 w-3.5 shrink-0 text-coderx-elements-icon-success dark:text-coderx-elements-icon-success"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="font-medium">Tip:</span> You can also set the{' '}
+                <code className="break-words rounded bg-coderx-elements-background-depth-2 px-1 py-0.5 dark:bg-coderx-elements-background-depth-2">
+                  VITE_<wbr />GITHUB_<wbr />ACCESS_<wbr />TOKEN
+                </code>{' '}
+                environment variable to connect automatically.
+              </span>
             </p>
             <p>
               For fine-grained tokens, also set{' '}
-              <code className="px-1 py-0.5 bg-coderx-elements-background-depth-2 dark:bg-coderx-elements-background-depth-2 rounded">
-                VITE_GITHUB_TOKEN_TYPE=fine-grained
+              <code className="break-words rounded bg-coderx-elements-background-depth-2 px-1 py-0.5 dark:bg-coderx-elements-background-depth-2">
+                VITE_<wbr />GITHUB_<wbr />TOKEN_<wbr />TYPE=<wbr />fine-grained
               </code>
             </p>
           </div>
         )}
 
         <form onSubmit={handleConnect} className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             <div>
               <label className="block text-sm text-coderx-elements-textSecondary dark:text-coderx-elements-textSecondary mb-2">
                 Token Type
@@ -125,7 +130,7 @@ export function GitHubConnection({ connectionTest, onTestConnection }: GitHubCon
                   'disabled:opacity-50',
                 )}
               />
-              <div className="mt-2 text-sm text-coderx-elements-textSecondary">
+              <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-coderx-elements-textSecondary">
                 <a
                   href={`https://github.com/settings/tokens${tokenType === 'fine-grained' ? '/beta' : '/new'}`}
                   target="_blank"
@@ -135,8 +140,8 @@ export function GitHubConnection({ connectionTest, onTestConnection }: GitHubCon
                   Get your token
                   <div className="i-ph:arrow-square-out w-4 h-4" />
                 </a>
-                <span className="mx-2">•</span>
-                <span>
+                <span aria-hidden="true">•</span>
+                <span className="min-w-0">
                   Required scopes:{' '}
                   {tokenType === 'classic' ? 'repo, read:org, read:user' : 'Repository access, Organization access'}
                 </span>
@@ -150,7 +155,7 @@ export function GitHubConnection({ connectionTest, onTestConnection }: GitHubCon
             </div>
           )}
 
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             {!isConnected ? (
               <button
                 type="submit"
@@ -176,8 +181,8 @@ export function GitHubConnection({ connectionTest, onTestConnection }: GitHubCon
                 )}
               </button>
             ) : (
-              <div className="flex items-center justify-between w-full">
-                <div className="flex items-center gap-4">
+              <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                   <button
                     onClick={disconnect}
                     type="button"
@@ -195,7 +200,7 @@ export function GitHubConnection({ connectionTest, onTestConnection }: GitHubCon
                     Connected to GitHub
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Button
                     variant="outline"
                     onClick={() => window.open('https://github.com/dashboard', '_blank', 'noopener,noreferrer')}

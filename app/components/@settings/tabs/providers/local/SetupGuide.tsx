@@ -47,7 +47,7 @@ function SetupGuide({ onBack }: { onBack: () => void }) {
 
       {/* Hardware Requirements Overview */}
       <Card className="bg-gradient-to-r from-blue-500/10 to-blue-500/10 border border-blue-500/20 shadow-sm">
-        <CardContent className="p-6">
+        <CardContent className="!p-4 sm:!p-6">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
               <Shield className="w-5 h-5 text-blue-500" />
@@ -111,7 +111,7 @@ function SetupGuide({ onBack }: { onBack: () => void }) {
             <div className="p-4 rounded-lg bg-green-500/5 border border-green-500/20">
               <div className="flex items-center gap-2 mb-3">
                 <Monitor className="w-5 h-5 text-green-500" />
-                <h5 className="font-medium text-green-500">🆕 Desktop App (Recommended)</h5>
+                <h5 className="font-medium text-green-500">Desktop App (Recommended)</h5>
               </div>
               <p className="text-sm text-coderx-elements-textSecondary mb-3">
                 New user-friendly desktop application with built-in model management and web interface.

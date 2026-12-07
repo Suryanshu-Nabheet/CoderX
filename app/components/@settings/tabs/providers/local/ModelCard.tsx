@@ -15,7 +15,7 @@ interface ModelCardProps {
 function ModelCard({ model, onUpdate, onDelete }: ModelCardProps) {
   return (
     <Card className="border border-coderx-elements-borderColor bg-coderx-elements-background-depth-3 shadow-sm">
-      <CardContent className="p-3">
+      <CardContent className="!p-3">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0 space-y-1.5">
             <div className="flex items-center gap-2">
