@@ -51,15 +51,12 @@ export default class OpenAILikeProvider extends BaseProvider {
         provider: this.name,
         maxTokenAllowed: 8000,
       }));
-    } catch (error) {
-      console.log(`${this.name}: Not allowed to GET /models endpoint for provider`, error);
-
+    } catch {
       // Fallback to OPENAI_LIKE_API_MODELS if available
 
       const modelsEnv = serverEnv['OPENAI_LIKE_API_MODELS'] || settings?.OPENAI_LIKE_API_MODELS;
 
       if (modelsEnv) {
-        console.log(`${this.name}: OPENAI_LIKE_API_MODELS=${modelsEnv}`);
         return this._parseModelsFromEnv(modelsEnv);
       }
 
@@ -106,8 +103,6 @@ export default class OpenAILikeProvider extends BaseProvider {
           maxTokenAllowed: limit,
         });
       }
-
-      console.log(`${this.name}: Parsed Models:`, models);
 
       return models;
     } catch (error) {

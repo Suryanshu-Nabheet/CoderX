@@ -78,13 +78,9 @@ export default class GithubProvider extends BaseProvider {
     });
 
     if (!apiKey) {
-      console.log('GitHub: No API key found. Make sure GITHUB_API_KEY is set in your .env.local file');
-
       // Return static models if no API key is available
       return this.staticModels;
     }
-
-    console.log('GitHub: API key found, attempting to fetch dynamic models...');
 
     try {
       // Try to fetch dynamic models from GitHub API
@@ -96,7 +92,6 @@ export default class GithubProvider extends BaseProvider {
 
       if (response.ok) {
         const data = (await response.json()) as { data?: any[] };
-        console.log('GitHub: Successfully fetched models from API');
 
         if (data.data && Array.isArray(data.data)) {
           return data.data.map((model: any) => ({
@@ -115,7 +110,6 @@ export default class GithubProvider extends BaseProvider {
     }
 
     // Fallback to static models
-    console.log('GitHub: Using static models as fallback');
 
     return this.staticModels;
   }
@@ -127,8 +121,6 @@ export default class GithubProvider extends BaseProvider {
     providerSettings?: Record<string, IProviderSetting>;
   }): LanguageModelV1 {
     const { model, serverEnv, apiKeys, providerSettings } = options;
-
-    console.log(`GitHub: Creating model instance for ${model}`);
 
     const { apiKey } = this.getProviderBaseUrlAndKey({
       apiKeys,
@@ -147,8 +139,6 @@ export default class GithubProvider extends BaseProvider {
       baseURL: 'https://models.github.ai/inference',
       apiKey,
     });
-
-    console.log(`GitHub: Created OpenAI client, requesting model: ${model}`);
 
     return openai(model);
   }

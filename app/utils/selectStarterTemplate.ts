@@ -103,8 +103,6 @@ export const selectStarterTemplate = async (options: { message: string; model: s
   };
 
   try {
-    console.log('Making request to /api/llmcall with body:', requestBody);
-
     const response = await fetch('/api/llmcall', {
       method: 'POST',
       headers: {
@@ -112,8 +110,6 @@ export const selectStarterTemplate = async (options: { message: string; model: s
       },
       body: JSON.stringify(requestBody),
     });
-
-    console.log('Response status:', response.status, response.statusText);
 
     if (!response.ok) {
       const errorText = await response.text();
@@ -126,7 +122,6 @@ export const selectStarterTemplate = async (options: { message: string; model: s
     }
 
     const respJson: { text: string } = await response.json();
-    console.log('Template selection response:', respJson);
 
     const { text } = respJson;
 
@@ -144,7 +139,6 @@ export const selectStarterTemplate = async (options: { message: string; model: s
     if (selectedTemplate) {
       return selectedTemplate;
     } else {
-      console.log('No template selected, using blank template');
       return {
         template: 'blank',
         title: '',
@@ -162,8 +156,6 @@ export const selectStarterTemplate = async (options: { message: string; model: s
 const getTemplateContent = async (templateId: string): Promise<TemplateFile[]> => {
   try {
     const response = await fetch(`/api/template?templateId=${encodeURIComponent(templateId)}`);
-
-    console.log('Template API response status:', response.status, response.statusText);
 
     if (!response.ok) {
       const errorText = await response.text();

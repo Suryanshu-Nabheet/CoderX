@@ -16,8 +16,6 @@ if (storedConnection) {
 
     // If we have a stored connection but no user and no token, clear it and use env token
     if (!parsed.user && !parsed.token && envToken) {
-      console.log('Vercel store: Clearing incomplete saved connection, using env token');
-
       if (typeof window !== 'undefined') {
         localStorage.removeItem('vercel_connection');
       }
@@ -63,19 +61,15 @@ export const updateVercelConnection = (updates: Partial<VercelConnection>) => {
 
 // Auto-connect using environment token
 export async function autoConnectVercel() {
-  console.log('autoConnectVercel called, envToken exists:', !!envToken);
-
   if (!envToken) {
     console.error('No Vercel token found in environment');
     return { success: false, error: 'No Vercel token found in environment' };
   }
 
   try {
-    console.log('Setting isConnecting to true');
     isConnecting.set(true);
 
     // Test the connection
-    console.log('Making API call to Vercel');
 
     const response = await fetch('https://api.vercel.com/v2/user', {
       headers: {
@@ -84,17 +78,14 @@ export async function autoConnectVercel() {
       },
     });
 
-    console.log('Vercel API response status:', response.status);
-
     if (!response.ok) {
       throw new Error(`Vercel API error: ${response.status}`);
     }
 
     const userData = (await response.json()) as any;
-    console.log('Vercel API response userData:', userData);
 
     // Update connection
-    console.log('Updating Vercel connection');
+
     updateVercelConnection({
       user: userData.user || userData,
       token: envToken,
@@ -106,10 +97,8 @@ export async function autoConnectVercel() {
     });
 
     // Fetch stats
-    console.log('Fetching Vercel stats');
-    await fetchVercelStats(envToken);
 
-    console.log('Vercel auto-connection successful');
+    await fetchVercelStats(envToken);
 
     return { success: true };
   } catch (error) {
@@ -124,7 +113,6 @@ export async function autoConnectVercel() {
       error: error instanceof Error ? error.message : 'Unknown error',
     };
   } finally {
-    console.log('Setting isConnecting to false');
     isConnecting.set(false);
   }
 }

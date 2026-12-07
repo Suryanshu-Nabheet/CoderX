@@ -155,9 +155,8 @@ export function useVercelDeploy() {
               }
 
               allProjectFiles[relativePath] = content;
-            } catch (error) {
+            } catch {
               // Skip binary files or files that can't be read as text
-              console.log(`Skipping file ${entry.name}: ${error}`);
             }
           } else if (entry.isDirectory() && !entry.name.startsWith('.') && entry.name !== 'node_modules') {
             await getAllProjectFiles(fullPath);

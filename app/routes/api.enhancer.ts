@@ -185,8 +185,6 @@ async function enhancerAction({ request }: ActionFunctionArgs) {
       },
     });
   } catch (error: unknown) {
-    console.log(error);
-
     if (error instanceof Error) {
       // Handle specific error types with helpful messages
       if (error.message?.includes('API key')) {

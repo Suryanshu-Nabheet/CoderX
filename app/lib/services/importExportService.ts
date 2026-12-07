@@ -43,8 +43,6 @@ export class ImportExportService {
         metadata: chat.metadata || null,
       }));
 
-      console.log(`Successfully prepared ${sanitizedChats.length} chats for export`);
-
       return {
         chats: sanitizedChats,
         exportDate: new Date().toISOString(),

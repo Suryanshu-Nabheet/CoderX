@@ -288,7 +288,6 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
         setCreatedRepoUrl(newRepo.html_url);
 
         // Since we created the repo with auto_init, we need to wait for GitHub to initialize it
-        console.log('Created new repository with auto_init, waiting for GitHub to initialize it...');
 
         // Wait a moment for GitHub to set up the initial commit
         await new Promise((resolve) => setTimeout(resolve, 2000));
@@ -327,7 +326,6 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
           repo: sanitizedRepoName,
         });
         defaultBranch = repo.default_branch || 'main';
-        console.log(`Repository default branch: ${defaultBranch}`);
 
         // For a newly created repo (or existing one), get the reference to the default branch
         try {
@@ -338,7 +336,6 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
           });
 
           baseSha = refData.object.sha;
-          console.log(`Found existing reference with SHA: ${baseSha}`);
 
           // Get the latest commit to use as a base for our tree
           const { data: commitData } = await octokit.git.getCommit({
@@ -349,7 +346,6 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
 
           // Store the base tree SHA for tree creation
           baseSha = commitData.tree.sha;
-          console.log(`Using base tree SHA: ${baseSha}`);
         } catch (refError) {
           console.error('Error getting reference:', refError);
           baseSha = null;
@@ -361,8 +357,6 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
       }
 
       try {
-        console.log('Creating tree for repository');
-
         // Create a tree with all files
         const tree = fileEntries.map(([filePath, content]) => ({
           path: filePath, // We've already formatted the paths correctly
@@ -370,8 +364,6 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
           type: 'blob' as const,
           content,
         }));
-
-        console.log(`Creating tree with ${tree.length} files using base: ${baseSha || 'none'}`);
 
         // Create a tree with all the files, using the base tree if available
         const sanitizedRepoName = sanitizeRepoName(repoName);
@@ -381,8 +373,6 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
           tree,
           base_tree: baseSha || undefined,
         });
-
-        console.log('Tree created successfully', treeData.sha);
 
         // Get the current reference to use as parent for our commit
         let parentCommitSha: string | null = null;
@@ -394,14 +384,11 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
             ref: `heads/${defaultBranch}`,
           });
           parentCommitSha = refData.object.sha;
-          console.log(`Found parent commit: ${parentCommitSha}`);
-        } catch (refError) {
-          console.log('No reference found, this is a brand new repo', refError);
+        } catch {
           parentCommitSha = null;
         }
 
         // Create a commit with the tree
-        console.log('Creating commit');
 
         const { data: commitData } = await octokit.git.createCommit({
           owner: connection.user.login,
@@ -411,11 +398,8 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
           parents: parentCommitSha ? [parentCommitSha] : [], // Use parent if available
         });
 
-        console.log('Commit created successfully', commitData.sha);
-
         // Update the reference to point to the new commit
         try {
-          console.log(`Updating reference: heads/${defaultBranch} to ${commitData.sha}`);
           await octokit.git.updateRef({
             owner: connection.user.login,
             repo: sanitizedRepoName,
@@ -423,10 +407,7 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
             sha: commitData.sha,
             force: true, // Use force to ensure the update works
           });
-          console.log('Reference updated successfully');
-        } catch (refError) {
-          console.log('Failed to update reference, attempting to create it', refError);
-
+        } catch {
           // If the reference doesn't exist, create it (shouldn't happen with auto_init, but just in case)
           try {
             await octokit.git.createRef({
@@ -435,7 +416,6 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
               ref: `refs/heads/${defaultBranch}`,
               sha: commitData.sha,
             });
-            console.log('Reference created successfully');
           } catch (createRefError) {
             console.error('Error creating reference:', createRefError);
 
@@ -513,7 +493,6 @@ export function GitHubDeploymentDialog({ isOpen, onClose, projectName, files }: 
 
         // GitHub API errors
         if ('documentation_url' in error) {
-          console.log('GitHub API documentation:', error.documentation_url);
         }
       }
 

@@ -250,9 +250,7 @@ export class CoderXShell {
     if (resp) {
       try {
         resp.output = cleanTerminalOutput(resp.output);
-      } catch (error) {
-        console.log('failed to format terminal output', error);
-      }
+      } catch {}
     }
 
     return resp;
