@@ -447,7 +447,9 @@ export default function NetlifyTab() {
     }
   }, [connection]);
 
-  const handleConnect = async () => {
+  const handleConnect = async (event: React.FormEvent) => {
+    event.preventDefault();
+
     if (!tokenInput) {
       toast.error('Please enter a Netlify API token');
       return;
@@ -1207,20 +1209,20 @@ export default function NetlifyTab() {
     <div className="space-y-6">
       {/* Header */}
       <motion.div
-        className="flex items-center justify-between gap-2"
+        className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
       >
-        <div className="flex items-center gap-2">
-          <div className="text-[#00AD9F]">
+        <div className="flex min-w-0 items-center gap-2">
+          <div className="shrink-0 text-[#00AD9F]">
             <NetlifyLogo />
           </div>
-          <h2 className="text-lg font-medium text-coderx-elements-textPrimary dark:text-coderx-elements-textPrimary">
+          <h2 className="min-w-0 break-words text-lg font-medium text-coderx-elements-textPrimary dark:text-coderx-elements-textPrimary">
             Netlify Integration
           </h2>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 sm:justify-end">
           {connection.user && (
             <Button
               onClick={testConnection}
@@ -1293,28 +1295,43 @@ export default function NetlifyTab() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
       >
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {!connection.user ? (
-            <div className="space-y-4">
-              <div className="text-xs text-coderx-elements-textSecondary bg-coderx-elements-background-depth-1 dark:bg-coderx-elements-background-depth-1 p-3 rounded-lg mb-4">
-                <p className="flex items-center gap-1 mb-1">
-                  <span className="i-ph:lightbulb w-3.5 h-3.5 text-coderx-elements-icon-success dark:text-coderx-elements-icon-success" />
+            <form onSubmit={handleConnect} className="space-y-4">
+              <div className="rounded-lg bg-coderx-elements-background-depth-1 p-3 text-xs text-coderx-elements-textSecondary">
+                <p className="mb-1 break-words leading-relaxed [overflow-wrap:anywhere]">
+                  <span
+                    aria-hidden="true"
+                    className="i-ph:lightbulb mr-1 inline-block h-3.5 w-3.5 align-text-bottom text-coderx-elements-icon-success"
+                  />
                   <span className="font-medium">Tip:</span> You can also set the{' '}
-                  <code className="px-1 py-0.5 bg-coderx-elements-background-depth-2 dark:bg-coderx-elements-background-depth-2 rounded">
-                    VITE_NETLIFY_ACCESS_TOKEN
+                  <code className="rounded bg-coderx-elements-background-depth-2 px-1 py-0.5 [overflow-wrap:anywhere]">
+                    VITE_
+                    <wbr />
+                    NETLIFY_
+                    <wbr />
+                    ACCESS_
+                    <wbr />
+                    TOKEN
                   </code>{' '}
                   environment variable to connect automatically.
                 </p>
               </div>
 
               <div>
-                <label className="block text-sm text-coderx-elements-textSecondary dark:text-coderx-elements-textSecondary mb-2">
+                <label
+                  htmlFor="netlify-access-token"
+                  className="mb-2 block text-sm text-coderx-elements-textSecondary dark:text-coderx-elements-textSecondary"
+                >
                   API Token
                 </label>
                 <input
                   type="password"
+                  id="netlify-access-token"
                   value={tokenInput}
                   onChange={(e) => setTokenInput(e.target.value)}
+                  disabled={isConnecting}
+                  required
                   placeholder="Enter your Netlify API token"
                   className={classNames(
                     'w-full px-3 py-2 rounded-lg text-sm',
@@ -1325,7 +1342,7 @@ export default function NetlifyTab() {
                     'disabled:opacity-50',
                   )}
                 />
-                <div className="mt-2 text-sm text-coderx-elements-textSecondary">
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-coderx-elements-textSecondary">
                   <a
                     href="https://app.netlify.com/user/applications#personal-access-tokens"
                     target="_blank"
@@ -1338,12 +1355,12 @@ export default function NetlifyTab() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col gap-3 border-t border-coderx-elements-borderColor pt-4 sm:flex-row sm:justify-end">
                 <button
-                  onClick={handleConnect}
-                  disabled={isConnecting || !tokenInput}
+                  type="submit"
+                  disabled={isConnecting || !tokenInput.trim()}
                   className={classNames(
-                    'px-4 py-2 rounded-lg text-sm flex items-center gap-2',
+                    'min-h-11 w-full justify-center px-4 py-2 rounded-lg text-sm flex items-center gap-2 sm:w-auto',
                     'bg-[#303030] text-white',
                     '',
                     'disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200',
@@ -1363,10 +1380,10 @@ export default function NetlifyTab() {
                   )}
                 </button>
               </div>
-            </div>
+            </form>
           ) : (
             <div className="space-y-4">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   onClick={handleDisconnect}
                   className={classNames(
