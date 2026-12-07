@@ -21,6 +21,9 @@ import type { ActionAlert, DeployAlert, SupabaseAlert } from '~/types/actions';
 
 const { saveAs } = fileSaver;
 
+/** Throttle interval (ms) for sampled streaming action execution. */
+export const ACTION_STREAM_INTERVAL_MS = 100;
+
 export interface ArtifactState {
   id: string;
   title: string;
@@ -614,7 +617,7 @@ export class WorkbenchStore {
 
   actionStreamSampler = createSampler(async (data: ActionCallbackData, isStreaming: boolean = false) => {
     return await this._runAction(data, isStreaming);
-  }, 100); // TODO: remove this magic number to have it configurable
+  }, ACTION_STREAM_INTERVAL_MS);
 
   #getArtifact(id: string) {
     const artifacts = this.artifacts.get();
