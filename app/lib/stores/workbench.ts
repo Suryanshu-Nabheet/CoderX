@@ -458,7 +458,19 @@ export class WorkbenchStore {
   }
 
   abortAllActions() {
-    // TODO: what do we wanna do and how do we wanna recover from this?
+    for (const artifact of Object.values(this.artifacts.get())) {
+      artifact.runner.abortAllActions();
+    }
+
+    // Interrupt the shell command that is currently running (if any), the
+    // same way executeCommand does when a new command supersedes it. The
+    // aborted actions settle silently via their abort signals, queued
+    // actions are skipped, and the runners stay reusable for the next run.
+    const shell = this.coderXTerminal;
+
+    if (shell?.executionState.get()?.active) {
+      shell.terminal?.input('\x03');
+    }
   }
 
   setReloadedMessages(messages: string[]) {
