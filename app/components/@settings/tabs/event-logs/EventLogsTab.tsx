@@ -146,8 +146,8 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
   const renderDetails = (details: any) => {
     if (log.category === 'provider') {
       return (
-        <div className="flex flex-col gap-3 mt-3">
-          <div className="flex items-center gap-2 text-xs text-coderx-elements-textSecondary bg-coderx-elements-background-depth-2 p-2 rounded-md border border-coderx-elements-borderColor">
+        <div className="mt-3 flex min-w-0 flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 p-2 text-xs text-coderx-elements-textSecondary">
             <span className="font-semibold text-coderx-elements-textPrimary">Model:</span> {details.model}
             <span className="text-coderx-elements-borderColor mx-1">|</span>
             <span className="font-semibold text-coderx-elements-textPrimary">Tokens:</span> {details.totalTokens}
@@ -159,7 +159,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
               <div className="text-xs font-medium text-coderx-elements-textSecondary uppercase tracking-wider">
                 Prompt
               </div>
-              <pre className="text-xs text-coderx-elements-code-text bg-coderx-elements-code-background rounded-md p-3 whitespace-pre-wrap border border-coderx-elements-borderColor overflow-x-auto">
+              <pre className="max-w-full break-words rounded-md border border-coderx-elements-borderColor bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
                 {details.prompt}
               </pre>
             </div>
@@ -169,7 +169,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
               <div className="text-xs font-medium text-coderx-elements-textSecondary uppercase tracking-wider">
                 Response
               </div>
-              <pre className="text-xs text-coderx-elements-code-text bg-coderx-elements-code-background rounded-md p-3 whitespace-pre-wrap border border-coderx-elements-borderColor overflow-x-auto">
+              <pre className="max-w-full break-words rounded-md border border-coderx-elements-borderColor bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
                 {details.response}
               </pre>
             </div>
@@ -180,8 +180,8 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
 
     if (log.category === 'api') {
       return (
-        <div className="flex flex-col gap-3 mt-3">
-          <div className="flex items-center gap-2 text-xs text-coderx-elements-textSecondary bg-coderx-elements-background-depth-2 p-2 rounded-md border border-coderx-elements-borderColor">
+        <div className="mt-3 flex min-w-0 flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 p-2 text-xs text-coderx-elements-textSecondary">
             <span className={classNames('font-bold', details.method === 'GET' ? 'text-green-500' : 'text-blue-500')}>
               {details.method}
             </span>
@@ -190,7 +190,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
             <span className="text-coderx-elements-borderColor mx-1">|</span>
             <span className="font-semibold text-coderx-elements-textPrimary">Duration:</span> {details.duration}ms
           </div>
-          <div className="text-xs text-coderx-elements-textSecondary font-mono bg-coderx-elements-background-depth-2 p-2 rounded-md border border-coderx-elements-borderColor break-all">
+          <div className="max-w-full break-all rounded-md border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 p-2 font-mono text-xs text-coderx-elements-textSecondary">
             {details.url}
           </div>
           {details.request && (
@@ -198,7 +198,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
               <div className="text-xs font-medium text-coderx-elements-textSecondary uppercase tracking-wider">
                 Request
               </div>
-              <pre className="text-xs text-coderx-elements-code-text bg-coderx-elements-code-background rounded-md p-3 whitespace-pre-wrap border border-coderx-elements-borderColor overflow-x-auto">
+              <pre className="max-w-full break-words rounded-md border border-coderx-elements-borderColor bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
                 {JSON.stringify(details.request, null, 2)}
               </pre>
             </div>
@@ -208,7 +208,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
               <div className="text-xs font-medium text-coderx-elements-textSecondary uppercase tracking-wider">
                 Response
               </div>
-              <pre className="text-xs text-coderx-elements-code-text bg-coderx-elements-code-background rounded-md p-3 whitespace-pre-wrap border border-coderx-elements-borderColor overflow-x-auto">
+              <pre className="max-w-full break-words rounded-md border border-coderx-elements-borderColor bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
                 {JSON.stringify(details.response, null, 2)}
               </pre>
             </div>
@@ -216,7 +216,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
           {details.error && (
             <div className="flex flex-col gap-1.5">
               <div className="text-xs font-medium text-red-500 uppercase tracking-wider">Error</div>
-              <pre className="text-xs text-red-500 bg-red-500/10 rounded-md p-3 whitespace-pre-wrap border border-red-500/20 overflow-x-auto">
+              <pre className="max-w-full break-words rounded-md border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-500 whitespace-pre-wrap [overflow-wrap:anywhere]">
                 {JSON.stringify(details.error, null, 2)}
               </pre>
             </div>
@@ -226,7 +226,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
     }
 
     return (
-      <pre className="mt-3 text-xs text-coderx-elements-code-text bg-coderx-elements-code-background rounded-md p-3 whitespace-pre-wrap border border-coderx-elements-borderColor overflow-x-auto">
+      <pre className="mt-3 max-w-full break-words rounded-md border border-coderx-elements-borderColor bg-coderx-elements-code-background p-3 text-xs text-coderx-elements-code-text whitespace-pre-wrap [overflow-wrap:anywhere]">
         {JSON.stringify(details, null, 2)}
       </pre>
     );
@@ -235,20 +235,23 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
   return (
     <div
       className={classNames(
-        'flex flex-col gap-2 rounded-lg border border-coderx-elements-borderColor p-4',
-        'bg-coderx-elements-background-depth-2',
+        'flex flex-col gap-3 rounded-lg border border-coderx-elements-borderColor p-3 transition-colors sm:p-4',
+        'bg-coderx-elements-background-depth-2 hover:border-coderx-elements-borderColorActive',
       )}
     >
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex items-start gap-3">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex min-w-0 items-start gap-3 sm:flex-1">
           <style.icon className={classNames('mt-0.5 h-5 w-5 shrink-0', style.color)} aria-hidden="true" />
-          <div className="flex flex-col gap-1">
-            <div className="text-sm font-medium text-coderx-elements-textPrimary">{log.message}</div>
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <div className="break-words text-sm font-medium leading-5 text-coderx-elements-textPrimary [overflow-wrap:anywhere]">
+              {log.message}
+            </div>
             {log.details && (
               <>
                 <button
                   onClick={() => setLocalExpanded(!localExpanded)}
-                  className="flex items-center gap-1 rounded-md border border-coderx-elements-borderColor bg-coderx-elements-background-depth-3 px-2 py-1 text-xs font-medium text-coderx-elements-textSecondary"
+                  aria-expanded={localExpanded}
+                  className="flex min-h-8 w-fit items-center gap-1 rounded-md border border-coderx-elements-borderColor bg-coderx-elements-background-depth-3 px-2 py-1 text-xs font-medium text-coderx-elements-textSecondary transition-colors hover:text-coderx-elements-textPrimary"
                 >
                   <ChevronRight className={classNames('h-3.5 w-3.5', localExpanded ? 'rotate-90' : '')} />
                   {localExpanded ? 'Hide Details' : 'Show Details'}
@@ -256,8 +259,8 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
                 {localExpanded && renderDetails(log.details)}
               </>
             )}
-            <div className="flex items-center gap-2">
-              <div className={classNames('px-2 py-0.5 rounded text-xs font-medium uppercase', style.badge)}>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className={classNames('rounded-full px-2 py-0.5 text-xs font-medium uppercase', style.badge)}>
                 {log.level}
               </div>
               {log.category && (
@@ -268,7 +271,11 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
             </div>
           </div>
         </div>
-        {showTimestamp && <time className="shrink-0 text-xs text-coderx-elements-textSecondary">{timestamp}</time>}
+        {showTimestamp && (
+          <time className="pl-8 text-xs tabular-nums text-coderx-elements-textSecondary sm:shrink-0 sm:pl-0">
+            {timestamp}
+          </time>
+        )}
       </div>
     </div>
   );
@@ -820,10 +827,11 @@ export function EventLogsTab() {
     return (
       <DialogRoot open={isOpen} onOpenChange={handleOpenChange}>
         <button
+          type="button"
           onClick={() => setIsOpen(true)}
           className={classNames(
-            'flex items-center gap-2 rounded-lg border border-coderx-elements-borderColor',
-            'bg-coderx-elements-background-depth-2 px-3 py-1.5 text-sm text-coderx-elements-textPrimary',
+            'flex min-h-10 items-center gap-2 rounded-lg border border-coderx-elements-borderColor px-3 py-1.5 text-sm text-coderx-elements-textPrimary',
+            'bg-coderx-elements-background-depth-2',
           )}
         >
           <Download className="h-4 w-4 text-coderx-elements-textSecondary" />
@@ -831,7 +839,7 @@ export function EventLogsTab() {
         </button>
 
         <Dialog showCloseButton>
-          <div className="p-6">
+          <div className="p-4 sm:p-6">
             <DialogTitle className="flex items-center gap-2">
               <Download className="h-5 w-5" />
               Export Event Logs
@@ -840,6 +848,7 @@ export function EventLogsTab() {
             <div className="mt-4 flex flex-col gap-2">
               {exportFormats.map((format) => (
                 <button
+                  type="button"
                   key={format.id}
                   onClick={() => handleFormatClick(format.handler)}
                   className={classNames(
@@ -868,85 +877,90 @@ export function EventLogsTab() {
 
   return (
     <div className="flex h-full flex-col gap-5">
-      <div className="flex flex-col gap-4 rounded-lg border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 p-4 lg:flex-row lg:items-center lg:justify-between">
-        <DropdownMenu.Root open={showLevelFilter} onOpenChange={setShowLevelFilter}>
-          <DropdownMenu.Trigger asChild>
-            <button
-              className={classNames(
-                'flex items-center gap-2 rounded-lg border border-coderx-elements-borderColor',
-                'bg-coderx-elements-background-depth-3 px-3 py-1.5 text-sm text-coderx-elements-textPrimary',
-              )}
-            >
-              <span className="h-4 w-4" style={{ color: selectedLevelOption?.color }}>
-                {selectedLevelOption?.icon ? <selectedLevelOption.icon /> : <Filter />}
-              </span>
-              {selectedLevelOption?.label || 'All Types'}
-              <ChevronDown className="h-4 w-4 text-coderx-elements-textSecondary" />
-            </button>
-          </DropdownMenu.Trigger>
+      <div className="flex flex-col gap-3 rounded-lg border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 p-3 sm:gap-4 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
+          <DropdownMenu.Root open={showLevelFilter} onOpenChange={setShowLevelFilter}>
+            <DropdownMenu.Trigger asChild>
+              <button
+                type="button"
+                className={classNames(
+                  'flex min-h-10 w-fit shrink-0 items-center gap-2 rounded-lg border border-coderx-elements-borderColor px-3 py-1.5 text-sm text-coderx-elements-textPrimary',
+                  'bg-coderx-elements-background-depth-3',
+                )}
+              >
+                <span className="h-4 w-4 shrink-0" style={{ color: selectedLevelOption?.color }}>
+                  {selectedLevelOption?.icon ? <selectedLevelOption.icon /> : <Filter />}
+                </span>
+                {selectedLevelOption?.label || 'All Types'}
+                <ChevronDown className="h-4 w-4 shrink-0 text-coderx-elements-textSecondary" />
+              </button>
+            </DropdownMenu.Trigger>
 
-          <DropdownMenu.Portal>
-            <DropdownMenu.Content
-              className="z-[250] min-w-[200px] rounded-lg border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 py-1 shadow-lg"
-              sideOffset={5}
-              align="start"
-              side="bottom"
-            >
-              {logLevelOptions.map((option) => (
-                <DropdownMenu.Item
-                  key={option.value}
-                  className="flex cursor-pointer items-center px-4 py-2.5 text-sm text-coderx-elements-textSecondary"
-                  onClick={() => handleLevelFilterChange(option.value)}
-                >
-                  <div className="mr-3 flex h-5 w-5 items-center justify-center">
-                    {option.icon && <option.icon className="h-4 w-4" style={{ color: option.color }} />}
-                  </div>
-                  <span>{option.label}</span>
-                </DropdownMenu.Item>
-              ))}
-            </DropdownMenu.Content>
-          </DropdownMenu.Portal>
-        </DropdownMenu.Root>
+            <DropdownMenu.Portal>
+              <DropdownMenu.Content
+                className="z-[250] min-w-[200px] rounded-lg border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 py-1 shadow-lg"
+                sideOffset={5}
+                align="start"
+                side="bottom"
+              >
+                {logLevelOptions.map((option) => (
+                  <DropdownMenu.Item
+                    key={option.value}
+                    className="flex cursor-pointer items-center px-4 py-2.5 text-sm text-coderx-elements-textSecondary"
+                    onClick={() => handleLevelFilterChange(option.value)}
+                  >
+                    <div className="mr-3 flex h-5 w-5 items-center justify-center">
+                      {option.icon && <option.icon className="h-4 w-4" style={{ color: option.color }} />}
+                    </div>
+                    <span>{option.label}</span>
+                  </DropdownMenu.Item>
+                ))}
+              </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+          </DropdownMenu.Root>
 
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <Switch
-              checked={showTimestamps}
-              onCheckedChange={(value) => handlePreferenceChange('timestamps', value)}
-              className="data-[state=checked]:bg-blue-500"
-            />
-            <span className="text-sm text-coderx-elements-textSecondary">Show Timestamps</span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+              <Switch
+                checked={showTimestamps}
+                onCheckedChange={(value) => handlePreferenceChange('timestamps', value)}
+                className="shrink-0 data-[state=checked]:bg-blue-500"
+              />
+              <span className="text-sm text-coderx-elements-textSecondary">Show Timestamps</span>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+              <Switch
+                checked={use24Hour}
+                onCheckedChange={(value) => handlePreferenceChange('24hour', value)}
+                className="shrink-0 data-[state=checked]:bg-blue-500"
+              />
+              <span className="text-sm text-coderx-elements-textSecondary">24h Time</span>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+              <Switch
+                checked={autoExpand}
+                onCheckedChange={(value) => handlePreferenceChange('autoExpand', value)}
+                className="shrink-0 data-[state=checked]:bg-blue-500"
+              />
+              <span className="text-sm text-coderx-elements-textSecondary">Auto Expand</span>
+            </div>
           </div>
-
-          <div className="flex items-center gap-2">
-            <Switch
-              checked={use24Hour}
-              onCheckedChange={(value) => handlePreferenceChange('24hour', value)}
-              className="data-[state=checked]:bg-blue-500"
-            />
-            <span className="text-sm text-coderx-elements-textSecondary">24h Time</span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Switch
-              checked={autoExpand}
-              onCheckedChange={(value) => handlePreferenceChange('autoExpand', value)}
-              className="data-[state=checked]:bg-blue-500"
-            />
-            <span className="text-sm text-coderx-elements-textSecondary">Auto Expand</span>
-          </div>
-
-          <div className="w-px h-4 bg-gray-200 dark:bg-gray-700" />
-
+        </div>
+        <div className="flex flex-wrap items-center gap-2 sm:justify-end lg:shrink-0">
           <button
+            type="button"
             onClick={handleRefresh}
+            disabled={isRefreshing}
             className={classNames(
-              'flex items-center gap-2 rounded-lg border border-coderx-elements-borderColor',
-              'bg-coderx-elements-background-depth-2 px-3 py-1.5 text-sm text-coderx-elements-textPrimary',
-              { 'animate-spin': isRefreshing },
+              'flex min-h-10 items-center gap-2 rounded-lg border border-coderx-elements-borderColor px-3 py-1.5 text-sm text-coderx-elements-textPrimary transition-colors hover:bg-coderx-elements-background-depth-3 disabled:cursor-wait disabled:opacity-70',
+              'bg-coderx-elements-background-depth-2',
             )}
           >
-            <RefreshCw className="h-4 w-4 text-coderx-elements-textSecondary" />
+            <RefreshCw
+              className={classNames('h-4 w-4 text-coderx-elements-textSecondary', { 'animate-spin': isRefreshing })}
+            />
             Refresh
           </button>
 
@@ -958,6 +972,7 @@ export function EventLogsTab() {
         <div className="relative">
           <input
             type="text"
+            aria-label="Search event logs"
             placeholder="Search logs..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -967,9 +982,30 @@ export function EventLogsTab() {
               'focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20',
             )}
           />
-          <div className="absolute left-3 top-1/2 -translate-y-1/2">
+          <div aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2">
             <Search className="h-4 w-4 text-coderx-elements-textSecondary" />
           </div>
+        </div>
+
+        <div className="flex min-h-6 items-center justify-between gap-3 px-1">
+          <span className="text-xs text-coderx-elements-textSecondary">
+            Showing {filteredLogs.length} {filteredLogs.length === 1 ? 'event' : 'events'}
+          </span>
+          {(searchQuery || selectedLevel !== 'all') && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+
+                if (selectedLevel !== 'all') {
+                  handleLevelFilterChange('all');
+                }
+              }}
+              className="text-xs font-medium text-coderx-elements-item-contentAccent hover:underline"
+            >
+              Clear filters
+            </button>
+          )}
         </div>
 
         {filteredLogs.length === 0 ? (
