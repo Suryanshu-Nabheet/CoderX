@@ -8,6 +8,16 @@ import { expoUrlAtom } from '~/lib/stores/qrCodeStore';
 import { ExpoQrModal } from '~/components/workbench/ExpoQrModal';
 import type { ElementInfo } from './Inspector';
 
+function getIframeOrigin(iframe: HTMLIFrameElement | null): string {
+  try {
+    const origin = iframe?.src ? new URL(iframe.src).origin : '*';
+
+    return origin === 'null' ? '*' : origin;
+  } catch {
+    return '*';
+  }
+}
+
 type ResizeSide = 'left' | 'right' | null;
 
 interface PreviewProps {
@@ -632,7 +642,7 @@ export const Preview = memo(({ setSelectedElement }: PreviewProps) => {
               type: 'INSPECTOR_ACTIVATE',
               active: isInspectorMode,
             },
-            '*',
+            getIframeOrigin(iframeRef.current),
           );
         }
       } else if (event.data.type === 'INSPECTOR_CLICK') {
@@ -659,7 +669,7 @@ export const Preview = memo(({ setSelectedElement }: PreviewProps) => {
           type: 'INSPECTOR_ACTIVATE',
           active: newInspectorMode,
         },
-        '*',
+        getIframeOrigin(iframeRef.current),
       );
     }
   };
