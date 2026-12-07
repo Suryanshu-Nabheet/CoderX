@@ -151,10 +151,6 @@ Before opening a pull request, run at least `pnpm run typecheck`, `pnpm run lint
 - Test WebContainer support, local-provider reachability, and OAuth/deployment integrations in the target browser and hosting environment.
 - Monitor server logs without printing access tokens or request secrets.
 
-## Repository provenance
-
-CoderX is an actively reworked product built on an open-source browser-development foundation. The current repository includes substantial CoderX-specific branding, product behavior, security hardening, provider work, and integration changes. Existing upstream and third-party license obligations remain important: review [LICENSE](LICENSE) and dependency notices before redistributing a modified build.
-
 ## Contributing
 
 Bug reports, fixes, documentation improvements, and provider integrations are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), keep changes focused, add or update tests for behavior changes, and run the validation commands above before submitting a pull request.
