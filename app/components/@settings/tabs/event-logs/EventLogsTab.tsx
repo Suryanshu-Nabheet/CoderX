@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Switch } from '~/components/ui/Switch';
 import { logStore, type LogEntry } from '~/lib/stores/logs';
 import { useStore } from '@nanostores/react';
@@ -12,6 +12,7 @@ import {
   AlertTriangle,
   Bug,
   Bot,
+  Check,
   ChevronDown,
   ChevronRight,
   ClipboardList,
@@ -27,8 +28,10 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
+type LogLevelFilter = 'all' | 'provider' | 'api' | 'error' | 'warning' | 'info' | 'debug';
+
 interface SelectOption {
-  value: string;
+  value: LogLevelFilter;
   label: string;
   icon?: LucideIcon;
   color?: string;
@@ -233,51 +236,63 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
   };
 
   return (
-    <div
+    <article
       className={classNames(
-        'flex flex-col gap-3 rounded-lg border border-coderx-elements-borderColor p-3 transition-colors sm:p-4',
+        'min-w-0 rounded-xl border border-coderx-elements-borderColor p-3 transition-colors sm:p-4',
         'bg-coderx-elements-background-depth-2 hover:border-coderx-elements-borderColorActive',
       )}
     >
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex min-w-0 items-start gap-3 sm:flex-1">
-          <style.icon className={classNames('mt-0.5 h-5 w-5 shrink-0', style.color)} aria-hidden="true" />
-          <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <div className="break-words text-sm font-medium leading-5 text-coderx-elements-textPrimary [overflow-wrap:anywhere]">
+      <div className="flex min-w-0 items-start gap-2.5 sm:gap-3">
+        <style.icon
+          className={classNames('mt-0.5 h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px]', style.color)}
+          aria-hidden="true"
+        />
+        <div className="min-w-0 flex-1">
+          <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-3 gap-y-1">
+            <p className="min-w-0 flex-1 break-words text-sm font-medium leading-5 text-coderx-elements-textPrimary [overflow-wrap:anywhere]">
               {log.message}
-            </div>
-            {log.details && (
-              <>
-                <button
-                  onClick={() => setLocalExpanded(!localExpanded)}
-                  aria-expanded={localExpanded}
-                  className="flex min-h-8 w-fit items-center gap-1 rounded-md border border-coderx-elements-borderColor bg-coderx-elements-background-depth-3 px-2 py-1 text-xs font-medium text-coderx-elements-textSecondary transition-colors hover:text-coderx-elements-textPrimary"
-                >
-                  <ChevronRight className={classNames('h-3.5 w-3.5', localExpanded ? 'rotate-90' : '')} />
-                  {localExpanded ? 'Hide Details' : 'Show Details'}
-                </button>
-                {localExpanded && renderDetails(log.details)}
-              </>
+            </p>
+            {showTimestamp && (
+              <time className="shrink-0 whitespace-nowrap pt-0.5 text-xs tabular-nums text-coderx-elements-textTertiary">
+                {timestamp}
+              </time>
             )}
-            <div className="flex flex-wrap items-center gap-2">
-              <div className={classNames('rounded-full px-2 py-0.5 text-xs font-medium uppercase', style.badge)}>
-                {log.level}
-              </div>
-              {log.category && (
-                <div className="rounded-full bg-coderx-elements-background-depth-3 px-2 py-0.5 text-xs text-coderx-elements-textSecondary">
-                  {log.category}
-                </div>
-              )}
-            </div>
           </div>
+
+          <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+            <span
+              className={classNames(
+                'rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide',
+                style.badge,
+              )}
+            >
+              {log.level}
+            </span>
+            {log.category && (
+              <span className="rounded-full bg-coderx-elements-background-depth-3 px-2 py-0.5 text-[11px] text-coderx-elements-textSecondary">
+                {log.category}
+              </span>
+            )}
+            {log.details && (
+              <button
+                type="button"
+                onClick={() => setLocalExpanded(!localExpanded)}
+                aria-expanded={localExpanded}
+                className="inline-flex min-h-7 items-center gap-1.5 rounded-md border border-coderx-elements-borderColor bg-coderx-elements-background-depth-3 px-2 text-[11px] font-medium text-coderx-elements-textSecondary transition-colors hover:border-coderx-elements-borderColorActive hover:text-coderx-elements-textPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
+              >
+                <ChevronRight
+                  className={classNames('h-3.5 w-3.5 transition-transform', localExpanded ? 'rotate-90' : '')}
+                  aria-hidden="true"
+                />
+                {localExpanded ? 'Hide details' : 'Show details'}
+              </button>
+            )}
+          </div>
+
+          {localExpanded && log.details && <div className="mt-3">{renderDetails(log.details)}</div>}
         </div>
-        {showTimestamp && (
-          <time className="pl-8 text-xs tabular-nums text-coderx-elements-textSecondary sm:shrink-0 sm:pl-0">
-            {timestamp}
-          </time>
-        )}
       </div>
-    </div>
+    </article>
   );
 };
 
@@ -288,82 +303,112 @@ interface ExportFormat {
   handler: () => void;
 }
 
+const ExportButton = ({ exportFormats }: { exportFormats: ExportFormat[] }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleOpenChange = useCallback((open: boolean) => {
+    setIsOpen(open);
+  }, []);
+
+  const handleFormatClick = useCallback((handler: () => void) => {
+    handler();
+    setIsOpen(false);
+  }, []);
+
+  return (
+    <DialogRoot open={isOpen} onOpenChange={handleOpenChange}>
+      <button
+        type="button"
+        onClick={() => setIsOpen(true)}
+        className={classNames(
+          'flex min-h-10 items-center gap-2 rounded-lg border border-coderx-elements-borderColor px-3 py-2 text-sm font-medium text-coderx-elements-textPrimary transition-colors hover:bg-coderx-elements-background-depth-3',
+          'bg-coderx-elements-background-depth-2',
+        )}
+      >
+        <Download className="h-4 w-4 text-coderx-elements-textSecondary" aria-hidden="true" />
+        Export
+      </button>
+
+      <Dialog showCloseButton>
+        <div className="p-4 sm:p-6">
+          <DialogTitle className="flex items-center gap-2">
+            <Download className="h-5 w-5" aria-hidden="true" />
+            Export Event Logs
+          </DialogTitle>
+
+          <div className="mt-4 flex flex-col gap-2">
+            {exportFormats.map((format) => (
+              <button
+                type="button"
+                key={format.id}
+                onClick={() => handleFormatClick(format.handler)}
+                className={classNames(
+                  'flex w-full items-center gap-3 rounded-lg border border-coderx-elements-borderColor',
+                  'bg-coderx-elements-background-depth-2 px-4 py-3 text-left text-sm text-coderx-elements-textPrimary transition-colors hover:bg-coderx-elements-background-depth-3',
+                )}
+              >
+                <format.icon className="h-5 w-5 shrink-0 text-coderx-elements-textSecondary" aria-hidden="true" />
+                <div className="min-w-0">
+                  <div className="font-medium">{format.label}</div>
+                  <div className="mt-0.5 text-xs text-coderx-elements-textSecondary">
+                    {format.id === 'json' && 'Export as a structured JSON file'}
+                    {format.id === 'csv' && 'Export as a CSV spreadsheet'}
+                    {format.id === 'pdf' && 'Export as a formatted PDF document'}
+                    {format.id === 'txt' && 'Export as a formatted text file'}
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </Dialog>
+    </DialogRoot>
+  );
+};
+
 export function EventLogsTab() {
   const logs = useStore(logStore.logs);
-  const [selectedLevel, setSelectedLevel] = useState<'all' | string>('all');
+  const [selectedLevel, setSelectedLevel] = useState<LogLevelFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [use24Hour, setUse24Hour] = useState(false);
   const [autoExpand, setAutoExpand] = useState(false);
   const [showTimestamps, setShowTimestamps] = useState(true);
-  const [showLevelFilter, setShowLevelFilter] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const levelFilterRef = useRef<HTMLDivElement>(null);
 
   const filteredLogs = useMemo(() => {
-    const allLogs = Object.values(logs);
+    const query = searchQuery.trim().toLowerCase();
 
-    if (selectedLevel === 'all') {
-      return allLogs.filter((log) =>
-        searchQuery ? log.message.toLowerCase().includes(searchQuery.toLowerCase()) : true,
-      );
-    }
+    return Object.values(logs).filter((log) => {
+      const matchesType = selectedLevel === 'all' || log.category === selectedLevel || log.level === selectedLevel;
 
-    return allLogs.filter((log) => {
-      const matchesType = log.category === selectedLevel || log.level === selectedLevel;
-      const matchesSearch = searchQuery ? log.message.toLowerCase().includes(searchQuery.toLowerCase()) : true;
+      if (!matchesType || !query) {
+        return matchesType;
+      }
 
-      return matchesType && matchesSearch;
+      let detailsText = '';
+
+      try {
+        detailsText = log.details ? JSON.stringify(log.details) : '';
+      } catch {
+        detailsText = '';
+      }
+
+      const searchableText = `${log.message} ${log.category ?? ''} ${log.level} ${detailsText}`.toLowerCase();
+
+      return searchableText.includes(query);
     });
   }, [logs, selectedLevel, searchQuery]);
 
-  // Add performance tracking on mount
-  useEffect(() => {
-    const startTime = performance.now();
-
-    logStore.logInfo('Event Logs tab mounted', {
-      type: 'component_mount',
-      message: 'Event Logs tab component mounted',
-      component: 'EventLogsTab',
-    });
-
-    return () => {
-      const duration = performance.now() - startTime;
-      logStore.logPerformanceMetric('EventLogsTab', 'mount-duration', duration);
-    };
-  }, []);
-
-  // Log filter changes
   const handleLevelFilterChange = useCallback(
-    (newLevel: string) => {
-      logStore.logInfo('Log level filter changed', {
-        type: 'filter_change',
-        message: `Log level filter changed from ${selectedLevel} to ${newLevel}`,
-        component: 'EventLogsTab',
-        previousLevel: selectedLevel,
-        newLevel,
-      });
-      setSelectedLevel(newLevel as string);
-      setShowLevelFilter(false);
+    (newLevel: LogLevelFilter) => {
+      if (newLevel === selectedLevel) {
+        return;
+      }
+
+      setSelectedLevel(newLevel);
     },
     [selectedLevel],
   );
-
-  // Log search changes with debounce
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      if (searchQuery) {
-        logStore.logInfo('Log search performed', {
-          type: 'search',
-          message: `Search performed with query "${searchQuery}" (${filteredLogs.length} results)`,
-          component: 'EventLogsTab',
-          query: searchQuery,
-          resultsCount: filteredLogs.length,
-        });
-      }
-    }, 1000);
-
-    return () => clearTimeout(timeoutId);
-  }, [searchQuery, filteredLogs.length]);
 
   // Enhanced refresh handler
   const handleRefresh = useCallback(async () => {
@@ -393,16 +438,7 @@ export function EventLogsTab() {
     }
   }, [logs]);
 
-  // Log preference changes
   const handlePreferenceChange = useCallback((type: string, value: boolean) => {
-    logStore.logInfo('Log preference changed', {
-      type: 'preference_change',
-      message: `Log preference "${type}" changed to ${value}`,
-      component: 'EventLogsTab',
-      preference: type,
-      value,
-    });
-
     switch (type) {
       case 'timestamps':
         setShowTimestamps(value);
@@ -414,21 +450,6 @@ export function EventLogsTab() {
         setAutoExpand(value);
         break;
     }
-  }, []);
-
-  // Close filters when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (levelFilterRef.current && !levelFilterRef.current.contains(event.target as Node)) {
-        setShowLevelFilter(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
   }, []);
 
   const selectedLevelOption = logLevelOptions.find((opt) => opt.value === selectedLevel);
@@ -812,163 +833,122 @@ export function EventLogsTab() {
     },
   ];
 
-  const ExportButton = () => {
-    const [isOpen, setIsOpen] = useState(false);
-
-    const handleOpenChange = useCallback((open: boolean) => {
-      setIsOpen(open);
-    }, []);
-
-    const handleFormatClick = useCallback((handler: () => void) => {
-      handler();
-      setIsOpen(false);
-    }, []);
-
-    return (
-      <DialogRoot open={isOpen} onOpenChange={handleOpenChange}>
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          className={classNames(
-            'flex min-h-10 items-center gap-2 rounded-lg border border-coderx-elements-borderColor px-3 py-1.5 text-sm text-coderx-elements-textPrimary',
-            'bg-coderx-elements-background-depth-2',
-          )}
-        >
-          <Download className="h-4 w-4 text-coderx-elements-textSecondary" />
-          Export
-        </button>
-
-        <Dialog showCloseButton>
-          <div className="p-4 sm:p-6">
-            <DialogTitle className="flex items-center gap-2">
-              <Download className="h-5 w-5" />
-              Export Event Logs
-            </DialogTitle>
-
-            <div className="mt-4 flex flex-col gap-2">
-              {exportFormats.map((format) => (
-                <button
-                  type="button"
-                  key={format.id}
-                  onClick={() => handleFormatClick(format.handler)}
-                  className={classNames(
-                    'flex w-full items-center gap-3 rounded-lg border border-coderx-elements-borderColor',
-                    'bg-coderx-elements-background-depth-2 px-4 py-3 text-left text-sm text-coderx-elements-textPrimary',
-                  )}
-                >
-                  <format.icon className="h-5 w-5 text-coderx-elements-textSecondary" />
-                  <div>
-                    <div className="font-medium">{format.label}</div>
-                    <div className="text-xs text-coderx-elements-textSecondary mt-0.5">
-                      {format.id === 'json' && 'Export as a structured JSON file'}
-                      {format.id === 'csv' && 'Export as a CSV spreadsheet'}
-                      {format.id === 'pdf' && 'Export as a formatted PDF document'}
-                      {format.id === 'txt' && 'Export as a formatted text file'}
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </Dialog>
-      </DialogRoot>
-    );
-  };
-
   return (
-    <div className="flex h-full flex-col gap-5">
-      <div className="flex flex-col gap-3 rounded-lg border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 p-3 sm:gap-4 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
-          <DropdownMenu.Root open={showLevelFilter} onOpenChange={setShowLevelFilter}>
+    <div className="flex h-full min-w-0 flex-col gap-4 sm:gap-5">
+      <section className="rounded-xl border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 p-3 sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <DropdownMenu.Root>
             <DropdownMenu.Trigger asChild>
               <button
                 type="button"
+                aria-label={`Filter event logs by type. Current filter: ${selectedLevelOption?.label || 'All Types'}`}
                 className={classNames(
-                  'flex min-h-10 w-fit shrink-0 items-center gap-2 rounded-lg border border-coderx-elements-borderColor px-3 py-1.5 text-sm text-coderx-elements-textPrimary',
-                  'bg-coderx-elements-background-depth-3',
+                  'flex min-h-10 min-w-[8.75rem] items-center justify-between gap-2 rounded-lg border border-coderx-elements-borderColor px-3 py-2 text-sm font-medium text-coderx-elements-textPrimary transition-colors',
+                  'bg-coderx-elements-background-depth-3 hover:border-coderx-elements-borderColorActive',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50',
+                  'data-[state=open]:border-blue-500/50 data-[state=open]:ring-2 data-[state=open]:ring-blue-500/20',
                 )}
               >
-                <span className="h-4 w-4 shrink-0" style={{ color: selectedLevelOption?.color }}>
-                  {selectedLevelOption?.icon ? <selectedLevelOption.icon /> : <Filter />}
+                <span className="flex min-w-0 items-center gap-2">
+                  <span className="shrink-0" style={{ color: selectedLevelOption?.color }}>
+                    {selectedLevelOption?.icon ? (
+                      <selectedLevelOption.icon className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Filter className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </span>
+                  <span className="truncate">{selectedLevelOption?.label || 'All Types'}</span>
                 </span>
-                {selectedLevelOption?.label || 'All Types'}
                 <ChevronDown className="h-4 w-4 shrink-0 text-coderx-elements-textSecondary" />
               </button>
             </DropdownMenu.Trigger>
 
             <DropdownMenu.Portal>
               <DropdownMenu.Content
-                className="z-[10001] min-w-[200px] rounded-lg border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 py-1 shadow-lg"
-                sideOffset={5}
+                className="z-[10001] max-h-[70vh] min-w-[11rem] overflow-y-auto rounded-xl border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 p-1.5 shadow-2xl outline-none"
+                sideOffset={8}
                 align="start"
                 side="bottom"
+                collisionPadding={12}
               >
-                {logLevelOptions.map((option) => (
-                  <DropdownMenu.Item
-                    key={option.value}
-                    className="flex cursor-pointer items-center px-4 py-2.5 text-sm text-coderx-elements-textSecondary"
-                    onClick={() => handleLevelFilterChange(option.value)}
-                  >
-                    <div className="mr-3 flex h-5 w-5 items-center justify-center">
-                      {option.icon && <option.icon className="h-4 w-4" style={{ color: option.color }} />}
-                    </div>
-                    <span>{option.label}</span>
-                  </DropdownMenu.Item>
-                ))}
+                <DropdownMenu.RadioGroup
+                  value={selectedLevel}
+                  onValueChange={(value) => handleLevelFilterChange(value as LogLevelFilter)}
+                >
+                  {logLevelOptions.map((option) => (
+                    <DropdownMenu.RadioItem
+                      key={option.value}
+                      value={option.value}
+                      className="relative flex min-h-10 cursor-pointer select-none items-center gap-3 rounded-lg px-3 py-2 pr-9 text-sm text-coderx-elements-textSecondary outline-none transition-colors data-[highlighted]:bg-coderx-elements-background-depth-3 data-[highlighted]:text-coderx-elements-textPrimary"
+                    >
+                      {option.icon && (
+                        <option.icon className="h-4 w-4 shrink-0" style={{ color: option.color }} aria-hidden="true" />
+                      )}
+                      <span className="min-w-0 flex-1">{option.label}</span>
+                      <DropdownMenu.ItemIndicator className="absolute right-3 text-coderx-elements-item-contentAccent">
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                      </DropdownMenu.ItemIndicator>
+                    </DropdownMenu.RadioItem>
+                  ))}
+                </DropdownMenu.RadioGroup>
               </DropdownMenu.Content>
             </DropdownMenu.Portal>
           </DropdownMenu.Root>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-            <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-              <Switch
-                checked={showTimestamps}
-                onCheckedChange={(value) => handlePreferenceChange('timestamps', value)}
-                className="shrink-0 data-[state=checked]:bg-blue-500"
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={handleRefresh}
+              disabled={isRefreshing}
+              className={classNames(
+                'flex min-h-10 items-center gap-2 rounded-lg border border-coderx-elements-borderColor px-3 py-2 text-sm font-medium text-coderx-elements-textPrimary transition-colors hover:bg-coderx-elements-background-depth-3 disabled:cursor-wait disabled:opacity-70',
+                'bg-coderx-elements-background-depth-2',
+              )}
+            >
+              <RefreshCw
+                className={classNames('h-4 w-4 text-coderx-elements-textSecondary', { 'animate-spin': isRefreshing })}
               />
-              <span className="text-sm text-coderx-elements-textSecondary">Show Timestamps</span>
-            </div>
+              Refresh
+            </button>
 
-            <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-              <Switch
-                checked={use24Hour}
-                onCheckedChange={(value) => handlePreferenceChange('24hour', value)}
-                className="shrink-0 data-[state=checked]:bg-blue-500"
-              />
-              <span className="text-sm text-coderx-elements-textSecondary">24h Time</span>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-              <Switch
-                checked={autoExpand}
-                onCheckedChange={(value) => handlePreferenceChange('autoExpand', value)}
-                className="shrink-0 data-[state=checked]:bg-blue-500"
-              />
-              <span className="text-sm text-coderx-elements-textSecondary">Auto Expand</span>
-            </div>
+            <ExportButton exportFormats={exportFormats} />
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 sm:justify-end lg:shrink-0">
-          <button
-            type="button"
-            onClick={handleRefresh}
-            disabled={isRefreshing}
-            className={classNames(
-              'flex min-h-10 items-center gap-2 rounded-lg border border-coderx-elements-borderColor px-3 py-1.5 text-sm text-coderx-elements-textPrimary transition-colors hover:bg-coderx-elements-background-depth-3 disabled:cursor-wait disabled:opacity-70',
-              'bg-coderx-elements-background-depth-2',
-            )}
-          >
-            <RefreshCw
-              className={classNames('h-4 w-4 text-coderx-elements-textSecondary', { 'animate-spin': isRefreshing })}
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-coderx-elements-borderColor pt-3">
+          <div className="flex items-center gap-2 whitespace-nowrap">
+            <Switch
+              aria-label="Show timestamps"
+              checked={showTimestamps}
+              onCheckedChange={(value) => handlePreferenceChange('timestamps', value)}
+              className="shrink-0 data-[state=checked]:bg-blue-500"
             />
-            Refresh
-          </button>
+            <span className="text-xs text-coderx-elements-textSecondary sm:text-sm">Show timestamps</span>
+          </div>
 
-          <ExportButton />
+          <div className="flex items-center gap-2 whitespace-nowrap">
+            <Switch
+              aria-label="Use 24-hour time"
+              checked={use24Hour}
+              onCheckedChange={(value) => handlePreferenceChange('24hour', value)}
+              className="shrink-0 data-[state=checked]:bg-blue-500"
+            />
+            <span className="text-xs text-coderx-elements-textSecondary sm:text-sm">24-hour time</span>
+          </div>
+
+          <div className="flex items-center gap-2 whitespace-nowrap">
+            <Switch
+              aria-label="Auto-expand log details"
+              checked={autoExpand}
+              onCheckedChange={(value) => handlePreferenceChange('autoExpand', value)}
+              className="shrink-0 data-[state=checked]:bg-blue-500"
+            />
+            <span className="text-xs text-coderx-elements-textSecondary sm:text-sm">Auto-expand</span>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-3">
         <div className="relative">
           <input
             type="text"
@@ -977,7 +957,7 @@ export function EventLogsTab() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className={classNames(
-              'w-full rounded-lg border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 px-4 py-2 pl-10',
+              'min-h-11 w-full rounded-xl border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 px-4 py-2 pl-10',
               'text-coderx-elements-textPrimary placeholder-coderx-elements-textTertiary',
               'focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20',
             )}
@@ -987,10 +967,11 @@ export function EventLogsTab() {
           </div>
         </div>
 
-        <div className="flex min-h-6 items-center justify-between gap-3 px-1">
-          <span className="text-xs text-coderx-elements-textSecondary">
-            Showing {filteredLogs.length} {filteredLogs.length === 1 ? 'event' : 'events'}
-          </span>
+        <div className="flex min-h-7 items-center justify-between gap-3 px-1">
+          <p className="text-sm text-coderx-elements-textSecondary">
+            Showing <span className="font-semibold text-coderx-elements-textPrimary">{filteredLogs.length}</span>{' '}
+            {filteredLogs.length === 1 ? 'event' : 'events'}
+          </p>
           {(searchQuery || selectedLevel !== 'all') && (
             <button
               type="button"
@@ -1001,7 +982,7 @@ export function EventLogsTab() {
                   handleLevelFilterChange('all');
                 }
               }}
-              className="text-xs font-medium text-coderx-elements-item-contentAccent hover:underline"
+              className="rounded-md px-2 py-1 text-xs font-medium text-coderx-elements-item-contentAccent transition-colors hover:bg-coderx-elements-background-depth-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
             >
               Clear filters
             </button>
@@ -1011,8 +992,8 @@ export function EventLogsTab() {
         {filteredLogs.length === 0 ? (
           <div
             className={classNames(
-              'flex flex-col items-center justify-center gap-3 rounded-lg border border-coderx-elements-borderColor',
-              'bg-coderx-elements-background-depth-2 p-8 text-center',
+              'flex min-h-48 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-coderx-elements-borderColor',
+              'bg-coderx-elements-background-depth-2 p-6 text-center sm:p-8',
             )}
           >
             <ClipboardList className="h-8 w-8 text-coderx-elements-textTertiary" />
@@ -1022,15 +1003,17 @@ export function EventLogsTab() {
             </div>
           </div>
         ) : (
-          filteredLogs.map((log) => (
-            <LogEntryItem
-              key={log.id}
-              log={log}
-              isExpanded={autoExpand}
-              use24Hour={use24Hour}
-              showTimestamp={showTimestamps}
-            />
-          ))
+          <div className="flex min-w-0 flex-col gap-2">
+            {filteredLogs.map((log) => (
+              <LogEntryItem
+                key={log.id}
+                log={log}
+                isExpanded={autoExpand}
+                use24Hour={use24Hour}
+                showTimestamp={showTimestamps}
+              />
+            ))}
+          </div>
         )}
       </div>
     </div>

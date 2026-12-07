@@ -6,11 +6,13 @@ interface SwitchProps {
   className?: string;
   checked?: boolean;
   onCheckedChange?: (event: boolean) => void;
+  'aria-label'?: string;
 }
 
-export const Switch = memo(({ className, onCheckedChange, checked }: SwitchProps) => {
+export const Switch = memo(({ className, onCheckedChange, checked, 'aria-label': ariaLabel }: SwitchProps) => {
   return (
     <SwitchPrimitive.Root
+      aria-label={ariaLabel}
       className={classNames(
         'relative h-6 w-11 cursor-pointer rounded-full bg-coderx-elements-button-primary-background',
         'transition-colors duration-200 ease-in-out',
