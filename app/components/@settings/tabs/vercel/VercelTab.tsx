@@ -732,28 +732,41 @@ export default function VercelTab() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
       >
-        <div className="p-6 space-y-6">
+        <div className="space-y-5 p-4 sm:space-y-6 sm:p-6">
           {!connection.user ? (
-            <div className="space-y-4">
-              <div className="text-xs text-coderx-elements-textSecondary bg-coderx-elements-background-depth-1 dark:bg-coderx-elements-background-depth-1 p-3 rounded-lg mb-4">
-                <p className="flex items-center gap-1 mb-1">
-                  <span className="i-ph:lightbulb w-3.5 h-3.5 text-coderx-elements-icon-success dark:text-coderx-elements-icon-success" />
+            <form onSubmit={handleConnect} className="space-y-4">
+              <div className="rounded-lg bg-coderx-elements-background-depth-1 p-3 text-xs text-coderx-elements-textSecondary">
+                <p className="mb-1 break-words leading-relaxed [overflow-wrap:anywhere]">
+                  <span
+                    aria-hidden="true"
+                    className="i-ph:lightbulb mr-1 inline-block h-3.5 w-3.5 align-text-bottom text-coderx-elements-icon-success"
+                  />
                   <span className="font-medium">Tip:</span> You can also set the{' '}
-                  <code className="px-1 py-0.5 bg-coderx-elements-background-depth-2 dark:bg-coderx-elements-background-depth-2 rounded">
-                    VITE_VERCEL_ACCESS_TOKEN
+                  <code className="rounded bg-coderx-elements-background-depth-2 px-1 py-0.5 [overflow-wrap:anywhere]">
+                    VITE_
+                    <wbr />
+                    VERCEL_
+                    <wbr />
+                    ACCESS_
+                    <wbr />
+                    TOKEN
                   </code>{' '}
                   environment variable to connect automatically.
                 </p>
               </div>
 
               <div>
-                <label className="block text-sm text-coderx-elements-textSecondary mb-2">Personal Access Token</label>
+                <label htmlFor="vercel-access-token" className="mb-2 block text-sm text-coderx-elements-textSecondary">
+                  Personal Access Token
+                </label>
                 <input
                   type="password"
+                  id="vercel-access-token"
                   value={connection.token}
                   onChange={(e) => updateVercelConnection({ ...connection, token: e.target.value })}
                   disabled={connecting}
-                  placeholder="Enter your Vercel personal access token"
+                  required
+                  placeholder="Enter your Vercel token"
                   className={classNames(
                     'w-full px-3 py-2 rounded-lg text-sm',
                     'bg-coderx-elements-background-depth-1',
@@ -763,7 +776,7 @@ export default function VercelTab() {
                     'disabled:opacity-50',
                   )}
                 />
-                <div className="mt-2 text-sm text-coderx-elements-textSecondary">
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-coderx-elements-textSecondary">
                   <a
                     href="https://vercel.com/account/tokens"
                     target="_blank"
@@ -776,34 +789,35 @@ export default function VercelTab() {
                 </div>
               </div>
 
-              <button
-                onClick={handleConnect}
-                disabled={connecting || !connection.token}
-                className={classNames(
-                  'px-4 py-2 rounded-lg text-sm flex items-center gap-2',
-                  'bg-[#303030] text-white',
-                  '',
-                  'disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200',
-                  'transform active:scale-95',
-                )}
-              >
-                {connecting ? (
-                  <>
-                    <div className="i-ph:spinner-gap animate-spin" />
-                    Connecting...
-                  </>
-                ) : (
-                  <>
-                    <div className="i-ph:plug-charging w-4 h-4" />
-                    Connect
-                  </>
-                )}
-              </button>
-            </div>
+              <div className="flex flex-col gap-3 border-t border-coderx-elements-borderColor pt-4 sm:flex-row sm:justify-end">
+                <button
+                  type="submit"
+                  disabled={connecting || !connection.token.trim()}
+                  className={classNames(
+                    'min-h-11 w-full justify-center px-4 py-2 rounded-lg text-sm flex items-center gap-2 sm:w-auto',
+                    'bg-[#303030] text-white',
+                    'disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200',
+                    'transform active:scale-95',
+                  )}
+                >
+                  {connecting ? (
+                    <>
+                      <div className="i-ph:spinner-gap animate-spin" />
+                      Connecting...
+                    </>
+                  ) : (
+                    <>
+                      <div className="i-ph:plug-charging w-4 h-4" />
+                      Connect
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
           ) : (
             <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <button
                     onClick={handleDisconnect}
                     className={classNames(

@@ -25,18 +25,18 @@ export const ServiceHeader = memo(
     return (
       <>
         <motion.div
-          className="flex items-center justify-between gap-2"
+          className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay }}
         >
-          <div className="flex items-center gap-2">
-            <Icon className="w-5 h-5" />
-            <h2 className="text-lg font-medium text-coderx-elements-textPrimary dark:text-coderx-elements-textPrimary">
+          <div className="flex min-w-0 items-center gap-2">
+            <Icon className="h-5 w-5 shrink-0" />
+            <h2 className="min-w-0 break-words text-lg font-medium text-coderx-elements-textPrimary dark:text-coderx-elements-textPrimary">
               {title}
             </h2>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 sm:justify-end">
             {additionalInfo}
             {onTestConnection && (
               <Button
