@@ -90,6 +90,7 @@ export function SupabaseConnection() {
           width="20"
           crossOrigin="anonymous"
           src="https://cdn.simpleicons.org/supabase"
+          alt="Supabase"
         />
       </IconButton>
 
@@ -105,6 +106,7 @@ export function SupabaseConnection() {
                     width="24"
                     crossOrigin="anonymous"
                     src="https://cdn.simpleicons.org/supabase"
+                    alt="Supabase"
                   />
                   Connect to Supabase
                 </DialogTitle>
@@ -177,6 +179,7 @@ export function SupabaseConnection() {
                       width="24"
                       crossOrigin="anonymous"
                       src="https://cdn.simpleicons.org/supabase"
+                      alt="Supabase"
                     />
                     Supabase Connection
                   </DialogTitle>

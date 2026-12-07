@@ -15,7 +15,10 @@ export const AvatarDropdown = ({ onSelectTab }: AvatarDropdownProps) => {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <motion.button className="w-10 h-10 rounded-full bg-transparent flex items-center justify-center focus:outline-none">
+        <motion.button
+          className="w-10 h-10 rounded-full bg-transparent flex items-center justify-center focus:outline-none"
+          aria-label="Account menu"
+        >
           {profile?.avatar ? (
             <img
               src={profile.avatar}
