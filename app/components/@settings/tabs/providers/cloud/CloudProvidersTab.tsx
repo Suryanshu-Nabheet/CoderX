@@ -44,7 +44,6 @@ const PROVIDER_LOGOS: Partial<Record<ProviderName, string>> = {
   OpenAI: '/icons/OpenAI.svg',
   OpenRouter: '/icons/OpenRouter.svg',
   Perplexity: '/icons/Perplexity.svg',
-  xAI: '/icons/xAI.svg',
 };
 
 const PROVIDER_DISPLAY_NAMES: Partial<Record<ProviderName, string>> = {
@@ -180,12 +179,10 @@ const CloudProvidersTab = () => {
                 )}
               >
                 <div className="flex items-start gap-2 p-3 sm:gap-3 sm:p-4">
-                  {providerLogo ? (
+                  {providerLogo && (
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white p-1 sm:h-10 sm:w-10 sm:p-2">
                       <img src={providerLogo} alt={`${providerLabel} logo`} className="h-full w-full object-contain" />
                     </div>
-                  ) : (
-                    <div className="h-8 w-8 shrink-0 sm:h-10 sm:w-10" aria-hidden="true" />
                   )}
 
                   <div className="min-w-0 flex-1">

@@ -898,7 +898,7 @@ export function EventLogsTab() {
 
             <DropdownMenu.Portal>
               <DropdownMenu.Content
-                className="z-[250] min-w-[200px] rounded-lg border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 py-1 shadow-lg"
+                className="z-[10001] min-w-[200px] rounded-lg border border-coderx-elements-borderColor bg-coderx-elements-background-depth-2 py-1 shadow-lg"
                 sideOffset={5}
                 align="start"
                 side="bottom"
