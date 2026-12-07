@@ -99,8 +99,11 @@ export default function GitLabConnection({ connectionTest, onTestConnection }: G
         <form onSubmit={handleConnect} className="space-y-5">
           <div className="grid grid-cols-1 gap-4">
             <div>
-              <label className="block text-sm text-coderx-elements-textSecondary mb-2">GitLab URL</label>
+              <label htmlFor="gitlab-url" className="mb-2 block text-sm text-coderx-elements-textSecondary">
+                GitLab URL
+              </label>
               <input
+                id="gitlab-url"
                 type="url"
                 value={gitlabUrl}
                 onChange={(e) => setGitlabUrl(e.target.value)}
@@ -119,14 +122,17 @@ export default function GitLabConnection({ connectionTest, onTestConnection }: G
             </div>
 
             <div>
-              <label className="block text-sm text-coderx-elements-textSecondary mb-2">Access Token</label>
+              <label htmlFor="gitlab-access-token" className="mb-2 block text-sm text-coderx-elements-textSecondary">
+                Access Token
+              </label>
               <input
+                id="gitlab-access-token"
                 type="password"
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
                 disabled={isConnecting || isConnected}
                 required
-                placeholder="Enter your GitLab access token"
+                placeholder="Enter your GitLab token"
                 className={classNames(
                   'w-full px-3 py-2 rounded-lg text-sm',
                   'bg-coderx-elements-background-depth-1',
