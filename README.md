@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="./public/social_preview_index.jpg" alt="CoderX — AI-powered development platform" width="800" />
+  <img src="./public/social_preview_index.jpg" alt="CoderX — AI-Powered Application Builder" width="800" />
 </p>
 
-<h1 align="center">CoderX</h1>
+<h1 align="center">CoderX — AI-Powered Application Development in the Browser</h1>
 
 <p align="center">
-  A browser-based AI development workspace for creating, running, and shipping full-stack applications.
+  Turn ideas into working applications with AI, directly from your browser.
 </p>
 
 <p align="center">
@@ -22,9 +22,11 @@
 
 ## What CoderX is
 
-CoderX brings an AI chat interface, a browser IDE, a terminal, live preview, and deployment workflows into one workspace. Projects run with WebContainers where supported, so a user can move from an idea to a running Node.js application without leaving the browser.
+CoderX is an open-source AI-powered application builder that enables you to create, run, refine, and deploy full-stack applications through natural language.
 
-CoderX supports hosted models, local models, and OpenAI-compatible endpoints. Provider credentials can be supplied through server environment variables or configured locally in the Settings panel. Local credentials remain in the browser; they are not exported through server endpoints.
+Powered by WebContainers, CoderX integrates AI models with a browser-based execution environment, allowing you to install packages, run servers, edit source code, preview applications, and deploy projects without leaving your browser.
+
+CoderX supports hosted models, local models, and OpenAI-compatible endpoints, giving you the freedom to choose the AI models and tools that power your development experience.
 
 ## Capabilities
 
