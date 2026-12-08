@@ -2,7 +2,7 @@
   <img src="./public/social_preview_index.jpg" alt="CoderX — AI-Powered Application Builder" width="800" />
 </p>
 
-<h1 align="center">CoderX — AI-Powered Application Development in the Browser</h1>
+<h1 align="center">CoderX</h1>
 
 <p align="center">
   Turn ideas into working applications with AI, directly from your browser.
