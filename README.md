@@ -129,6 +129,8 @@ Most hosted provider keys, Git credentials, deployment tokens, and Supabase cred
 
 MCP `stdio` transport is disabled by default. Enable `CODERX_ALLOW_MCP_STDIO=true` only for a trusted local process and only when the configured MCP command is trusted.
 
+The built-in API rate limiter is per server process. Multi-instance deployments should enforce shared limits at their trusted ingress. Set `CODERX_TRUST_PROXY_HEADERS=true` only when that ingress removes client-supplied forwarding headers and writes its own trusted client IP headers. Without a trusted proxy, forwarding headers are ignored.
+
 ## Development commands
 
 | Command                | Purpose                                            |

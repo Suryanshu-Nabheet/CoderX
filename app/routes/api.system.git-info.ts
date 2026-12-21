@@ -1,4 +1,5 @@
-import { json, type LoaderFunction, type LoaderFunctionArgs } from '@remix-run/node';
+import { json, type LoaderFunctionArgs } from '@remix-run/node';
+import { withSecurity } from '~/lib/security';
 
 interface GitInfo {
   local: {
@@ -61,7 +62,7 @@ declare const __GIT_REPO_NAME: string;
  * declare const __GIT_REPO_URL: string;
  */
 
-export const loader: LoaderFunction = async ({ request, context }: LoaderFunctionArgs & { context: AppContext }) => {
+const gitInfoLoader = async ({ request, context }: LoaderFunctionArgs & { context: AppContext }): Promise<Response> => {
   // Handle CORS preflight requests
   if (request.method === 'OPTIONS') {
     return new Response(null, {
@@ -321,3 +322,5 @@ export const loader: LoaderFunction = async ({ request, context }: LoaderFunctio
     },
   });
 };
+
+export const loader = withSecurity(gitInfoLoader, { allowedMethods: ['GET', 'OPTIONS'] });

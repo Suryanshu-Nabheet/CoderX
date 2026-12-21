@@ -1,7 +1,8 @@
-import type { LoaderFunction } from '@remix-run/node';
+import type { LoaderFunctionArgs } from '@remix-run/node';
 import { json } from '@remix-run/node';
 import { LLMManager } from '~/lib/modules/llm/manager';
 import { LOCAL_PROVIDERS } from '~/lib/stores/settings';
+import { withSecurity } from '~/lib/security';
 
 interface ConfiguredProvider {
   name: string;
@@ -34,7 +35,7 @@ async function isLocalProviderReachable(baseUrl: string): Promise<boolean> {
  * API endpoint that detects which local providers are configured via environment
  * variables or reachable at their default localhost URLs.
  */
-export const loader: LoaderFunction = async () => {
+const configuredProvidersLoader = async (_args: LoaderFunctionArgs): Promise<Response> => {
   try {
     const llmManager = LLMManager.getInstance(process.env as Record<string, string>);
     const configuredProviders: ConfiguredProvider[] = [];
@@ -121,3 +122,5 @@ export const loader: LoaderFunction = async () => {
     });
   }
 };
+
+export const loader = withSecurity(configuredProvidersLoader, { allowedMethods: ['GET'] });

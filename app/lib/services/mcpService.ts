@@ -169,8 +169,9 @@ export class MCPService {
   }
 
   async updateConfig(config: MCPConfig) {
-    logger.debug('updating config', JSON.stringify(config));
-    this._config = config;
+    const validatedConfig = mcpConfigSchema.parse(config);
+    logger.debug('updating MCP configuration', { serverNames: Object.keys(validatedConfig.mcpServers) });
+    this._config = validatedConfig;
     await this._createClients();
 
     return this._mcpToolsPerServer;

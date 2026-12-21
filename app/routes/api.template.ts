@@ -1,5 +1,5 @@
 import { json } from '@remix-run/node';
-import { loadBundledTemplate } from '~/lib/.server/local-templates';
+import { loadBundledTemplate, normalizeTemplateId } from '~/lib/.server/local-templates';
 import { withSecurity } from '~/lib/security';
 
 async function templateLoader({ request }: { request: Request }) {
@@ -8,6 +8,12 @@ async function templateLoader({ request }: { request: Request }) {
 
   if (!templateId) {
     return json({ error: 'Template ID is required' }, { status: 400 });
+  }
+
+  try {
+    normalizeTemplateId(templateId);
+  } catch {
+    return json({ error: 'Invalid template ID' }, { status: 400 });
   }
 
   try {

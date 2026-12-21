@@ -1,6 +1,7 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from '@remix-run/node';
 
-// Rate limiting store (in-memory for serverless environments)
+// This limiter is per-process. Multi-instance deployments should enforce
+// distributed limits at the trusted ingress or provide a shared store.
 const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
 
 // Rate limit configuration
@@ -20,6 +21,7 @@ const RATE_LIMITS = {
   // Netlify API endpoints
   '/api/netlify-*': { windowMs: 60 * 1000, maxRequests: 20 }, // 20 requests per minute
 };
+const MAX_RATE_LIMIT_ENTRIES = 10_000;
 
 /**
  * Rate limiting middleware
@@ -29,7 +31,7 @@ export function checkRateLimit(request: Request, endpoint: string): { allowed: b
   const key = `${clientIP}:${endpoint}`;
 
   // Find matching rate limit rule
-  const rule = Object.entries(RATE_LIMITS).find(([pattern]) => {
+  const matchingRules = Object.entries(RATE_LIMITS).filter(([pattern]) => {
     if (pattern.endsWith('/*')) {
       const basePattern = pattern.slice(0, -2);
       return endpoint.startsWith(basePattern);
@@ -38,22 +40,32 @@ export function checkRateLimit(request: Request, endpoint: string): { allowed: b
     return endpoint === pattern;
   });
 
+  const rule = matchingRules.sort(
+    ([patternA], [patternB]) => patternB.replace('*', '').length - patternA.replace('*', '').length,
+  )[0];
+
   if (!rule) {
     return { allowed: true }; // No rate limit for this endpoint
   }
 
   const [, config] = rule;
   const now = Date.now();
-  const windowStart = now - config.windowMs;
-
   // Clean up old entries
   for (const [storedKey, data] of rateLimitStore.entries()) {
-    if (data.resetTime < windowStart) {
+    if (data.resetTime <= now) {
       rateLimitStore.delete(storedKey);
     }
   }
 
   // Get or create rate limit data
+  if (!rateLimitStore.has(key) && rateLimitStore.size >= MAX_RATE_LIMIT_ENTRIES) {
+    const oldestKey = rateLimitStore.keys().next().value;
+
+    if (oldestKey) {
+      rateLimitStore.delete(oldestKey);
+    }
+  }
+
   const rateLimitData = rateLimitStore.get(key) || { count: 0, resetTime: now + config.windowMs };
 
   if (rateLimitData.count >= config.maxRequests) {
@@ -71,6 +83,10 @@ export function checkRateLimit(request: Request, endpoint: string): { allowed: b
  * Get client IP address from request
  */
 function getClientIP(request: Request): string {
+  if (process.env.CODERX_TRUST_PROXY_HEADERS !== 'true') {
+    return 'unknown';
+  }
+
   // Try various headers that might contain the real IP
   const forwardedFor = request.headers.get('x-forwarded-for');
   const realIP = request.headers.get('x-real-ip');
@@ -191,6 +207,34 @@ export function withSecurity<T extends (args: ActionFunctionArgs | LoaderFunctio
         status: 405,
         headers: createSecurityHeaders(),
       });
+    }
+
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(request.method)) {
+      const origin = request.headers.get('Origin');
+      const fetchSite = request.headers.get('Sec-Fetch-Site');
+
+      if (origin) {
+        try {
+          if (new URL(origin).origin !== url.origin) {
+            return new Response('Cross-origin request rejected', {
+              status: 403,
+              headers: createSecurityHeaders(),
+            });
+          }
+        } catch {
+          return new Response('Invalid request origin', {
+            status: 403,
+            headers: createSecurityHeaders(),
+          });
+        }
+      }
+
+      if (fetchSite === 'cross-site') {
+        return new Response('Cross-origin request rejected', {
+          status: 403,
+          headers: createSecurityHeaders(),
+        });
+      }
     }
 
     // Apply rate limiting

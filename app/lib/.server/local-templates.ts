@@ -70,7 +70,10 @@ function resolveTemplatesRoot(): string {
 
 function shouldSkipFile(relativePath: string): boolean {
   const basename = path.basename(relativePath);
-  return SKIP_FILES.has(basename);
+  return (
+    SKIP_FILES.has(basename) ||
+    (basename.startsWith('.env') && !['.env.example', '.env.sample', '.env.template'].includes(basename))
+  );
 }
 
 function isTextFile(relativePath: string): boolean {
@@ -89,11 +92,27 @@ function isBinaryFile(relativePath: string): boolean {
 }
 
 export function normalizeTemplateId(templateId: string): string {
-  return templateId.includes('/') ? templateId.split('/').pop()! : templateId;
+  const segments = templateId.split(/[\\/]/);
+
+  if (
+    segments.some((segment) => !segment || segment === '.' || segment === '..') ||
+    segments.some((segment) => !/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(segment))
+  ) {
+    throw new Error('Invalid bundled template ID.');
+  }
+
+  return segments[segments.length - 1];
 }
 
 async function readTemplateFile(fullPath: string, relativePath: string): Promise<TemplateFile | null> {
   if (shouldSkipFile(relativePath)) {
+    return null;
+  }
+
+  const stats = await fs.stat(fullPath);
+
+  if (stats.size > MAX_FILE_SIZE) {
+    console.warn(`Skipping large template file: ${relativePath} (${stats.size} bytes)`);
     return null;
   }
 
@@ -134,6 +153,10 @@ async function walkDirectory(dir: string, baseDir: string): Promise<TemplateFile
   const entries = await fs.readdir(dir, { withFileTypes: true });
 
   for (const entry of entries) {
+    if (entry.isSymbolicLink()) {
+      continue;
+    }
+
     const fullPath = path.join(dir, entry.name);
     const relativePath = path.relative(baseDir, fullPath).replace(/\\/g, '/');
 
@@ -158,10 +181,20 @@ async function walkDirectory(dir: string, baseDir: string): Promise<TemplateFile
 
 export async function loadBundledTemplate(templateId: string): Promise<TemplateFile[]> {
   const normalizedId = normalizeTemplateId(templateId);
-  const templateDir = path.join(resolveTemplatesRoot(), normalizedId);
+  const templatesRoot = path.resolve(resolveTemplatesRoot());
+  const templateDir = path.resolve(templatesRoot, normalizedId);
+  const relativePath = path.relative(templatesRoot, templateDir);
+
+  if (!relativePath || relativePath.startsWith('..') || path.isAbsolute(relativePath)) {
+    throw new Error('Invalid bundled template ID.');
+  }
 
   try {
-    await fs.access(templateDir);
+    const templateStats = await fs.lstat(templateDir);
+
+    if (!templateStats.isDirectory() || templateStats.isSymbolicLink()) {
+      throw new Error('Template is not a directory.');
+    }
   } catch {
     throw new Error(`Bundled template not found: ${normalizedId}.`);
   }

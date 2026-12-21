@@ -1,8 +1,9 @@
-import type { LoaderFunction } from '@remix-run/node';
+import type { LoaderFunctionArgs } from '@remix-run/node';
 import { LLMManager } from '~/lib/modules/llm/manager';
 import { getApiKeysFromCookie } from '~/lib/api/cookies';
+import { withSecurity } from '~/lib/security';
 
-export const loader: LoaderFunction = async ({ request }) => {
+const checkEnvKeyLoader = async ({ request }: LoaderFunctionArgs): Promise<Response> => {
   const url = new URL(request.url);
   const provider = url.searchParams.get('provider');
 
@@ -29,3 +30,5 @@ export const loader: LoaderFunction = async ({ request }) => {
 
   return Response.json({ isSet });
 };
+
+export const loader = withSecurity(checkEnvKeyLoader, { allowedMethods: ['GET'] });
