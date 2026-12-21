@@ -72,7 +72,7 @@ async function githubBranchesLoader({ request, context: _context }: { request: R
       headers: {
         Accept: 'application/vnd.github.v3+json',
         Authorization: `Bearer ${githubToken}`,
-        'User-Agent': 'coderx-app',
+        'User-Agent': 'CoderX',
       },
     });
 
@@ -96,7 +96,7 @@ async function githubBranchesLoader({ request, context: _context }: { request: R
       headers: {
         Accept: 'application/vnd.github.v3+json',
         Authorization: `Bearer ${githubToken}`,
-        'User-Agent': 'coderx-app',
+        'User-Agent': 'CoderX',
       },
     });
 

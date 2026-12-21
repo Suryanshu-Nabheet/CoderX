@@ -29,7 +29,7 @@ async function vercelUserLoader({ request, context: _context }: { request: Reque
     const response = await fetch('https://api.vercel.com/v2/user', {
       headers: {
         Authorization: `Bearer ${vercelToken}`,
-        'User-Agent': 'coderx-app',
+        'User-Agent': 'CoderX',
       },
     });
 
@@ -106,7 +106,7 @@ async function vercelUserAction({ request, context: _context }: { request: Reque
       const response = await fetch('https://api.vercel.com/v13/projects', {
         headers: {
           Authorization: `Bearer ${vercelToken}`,
-          'User-Agent': 'coderx-app',
+          'User-Agent': 'CoderX',
         },
       });
 

@@ -27,7 +27,7 @@ async function githubStatsLoader({ request, context: _context }: { request: Requ
       headers: {
         Accept: 'application/vnd.github.v3+json',
         Authorization: `Bearer ${githubToken}`,
-        'User-Agent': 'coderx-app',
+        'User-Agent': 'CoderX',
       },
     });
 
@@ -53,7 +53,7 @@ async function githubStatsLoader({ request, context: _context }: { request: Requ
           headers: {
             Accept: 'application/vnd.github.v3+json',
             Authorization: `Bearer ${githubToken}`,
-            'User-Agent': 'coderx-app',
+            'User-Agent': 'CoderX',
           },
         },
       );
@@ -80,7 +80,7 @@ async function githubStatsLoader({ request, context: _context }: { request: Requ
             headers: {
               Accept: 'application/vnd.github.v3+json',
               Authorization: `Bearer ${githubToken}`,
-              'User-Agent': 'coderx-app',
+              'User-Agent': 'CoderX',
             },
           });
 

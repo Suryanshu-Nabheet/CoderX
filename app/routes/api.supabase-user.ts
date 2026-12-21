@@ -22,7 +22,7 @@ async function supabaseUserLoader({ request, context: _context }: { request: Req
     const response = await fetch('https://api.supabase.com/v1/projects', {
       headers: {
         Authorization: `Bearer ${supabaseToken}`,
-        'User-Agent': 'coderx-app',
+        'User-Agent': 'CoderX',
       },
     });
 
@@ -105,7 +105,7 @@ async function supabaseUserAction({ request, context: _context }: { request: Req
       const response = await fetch('https://api.supabase.com/v1/projects', {
         headers: {
           Authorization: `Bearer ${supabaseToken}`,
-          'User-Agent': 'coderx-app',
+          'User-Agent': 'CoderX',
         },
       });
 
@@ -159,7 +159,7 @@ async function supabaseUserAction({ request, context: _context }: { request: Req
       const response = await fetch(`https://api.supabase.com/v1/projects/${projectId}/api-keys`, {
         headers: {
           Authorization: `Bearer ${supabaseToken}`,
-          'User-Agent': 'coderx-app',
+          'User-Agent': 'CoderX',
         },
       });
 

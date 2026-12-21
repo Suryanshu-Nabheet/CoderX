@@ -26,7 +26,7 @@ async function githubUserLoader({ request, context: _context }: { request: Reque
       headers: {
         Accept: 'application/vnd.github.v3+json',
         Authorization: `Bearer ${githubToken}`,
-        'User-Agent': 'coderx-app',
+        'User-Agent': 'CoderX',
       },
     });
 
@@ -117,7 +117,7 @@ async function githubUserAction({ request, context: _context }: { request: Reque
         headers: {
           Accept: 'application/vnd.github.v3+json',
           Authorization: `Bearer ${githubToken}`,
-          'User-Agent': 'coderx-app',
+          'User-Agent': 'CoderX',
         },
       });
 
@@ -166,7 +166,7 @@ async function githubUserAction({ request, context: _context }: { request: Reque
         headers: {
           Accept: 'application/vnd.github.v3+json',
           Authorization: `Bearer ${githubToken}`,
-          'User-Agent': 'coderx-app',
+          'User-Agent': 'CoderX',
         },
       });
 
@@ -214,7 +214,7 @@ async function githubUserAction({ request, context: _context }: { request: Reque
           headers: {
             Accept: 'application/vnd.github.v3+json',
             Authorization: `Bearer ${githubToken}`,
-            'User-Agent': 'coderx-app',
+            'User-Agent': 'CoderX',
           },
         },
       );
