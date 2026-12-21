@@ -3,7 +3,7 @@ import { WebLinksAddon } from '@xterm/addon-web-links';
 import { Terminal as XTerm } from '@xterm/xterm';
 import { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react';
 import { createScopedLogger } from '~/utils/logger';
-import { getTerminalTheme } from './theme';
+import { createTerminalPalette } from './palette';
 
 const logger = createScopedLogger('Terminal');
 
@@ -37,7 +37,7 @@ export const Terminal = memo(
         cursorBlink: true,
         convertEol: true,
         disableStdin: readonly,
-        theme: getTerminalTheme(readonly ? { cursor: '#00000000' } : {}),
+        theme: createTerminalPalette(readonly ? { cursor: '#00000000' } : {}),
         fontSize: 12,
         fontFamily: 'Menlo, courier-new, courier, monospace',
         allowProposedApi: true,
@@ -101,7 +101,7 @@ export const Terminal = memo(
       const terminal = terminalRef.current!;
 
       // we render a transparent cursor in case the terminal is readonly
-      terminal.options.theme = getTerminalTheme(readonly ? { cursor: '#00000000' } : {});
+      terminal.options.theme = createTerminalPalette(readonly ? { cursor: '#00000000' } : {});
 
       terminal.options.disableStdin = readonly;
     }, [readonly]);

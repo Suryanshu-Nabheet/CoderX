@@ -3,7 +3,7 @@ import type { ITheme } from '@xterm/xterm';
 const style = getComputedStyle(document.documentElement);
 const cssVar = (token: string) => style.getPropertyValue(token) || undefined;
 
-export function getTerminalTheme(overrides?: ITheme): ITheme {
+export function createTerminalPalette(overrides?: ITheme): ITheme {
   return {
     cursor: cssVar('--coderx-elements-terminal-cursorColor'),
     cursorAccent: cssVar('--coderx-elements-terminal-cursorColorAccent'),

@@ -27,24 +27,6 @@ export function DataVisualization({ chats }: DataVisualizationProps) {
   const [messagesByRole, setMessagesByRole] = useState<Record<string, number>>({});
   const [apiKeyUsage, setApiKeyUsage] = useState<Array<{ provider: string; count: number }>>([]);
   const [averageMessagesPerChat, setAverageMessagesPerChat] = useState<number>(0);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  useEffect(() => {
-    const isDark = document.documentElement.classList.contains('dark');
-    setIsDarkMode(isDark);
-
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.attributeName === 'class') {
-          setIsDarkMode(document.documentElement.classList.contains('dark'));
-        }
-      });
-    });
-
-    observer.observe(document.documentElement, { attributes: true });
-
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     if (!chats || chats.length === 0) {
@@ -85,25 +67,25 @@ export function DataVisualization({ chats }: DataVisualizationProps) {
     setAverageMessagesPerChat(totalMessages / chats.length);
   }, [chats]);
 
-  // Get theme colors from CSS variables to ensure theme consistency
-  const getThemeColor = (varName: string): string => {
+  // Read the fixed color tokens from CSS variables.
+  const getColorToken = (varName: string): string => {
     // Get the CSS variable value from document root
     if (typeof document !== 'undefined') {
       return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
     }
 
     // Fallback for SSR
-    return isDarkMode ? '#FFFFFF' : '#000000';
+    return '#FFFFFF';
   };
 
-  // Theme-aware chart colors with enhanced dark mode visibility using CSS variables
+  // Keep chart colors aligned with the application color tokens.
   const chartColors = {
-    grid: isDarkMode ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.1)',
-    text: getThemeColor('--coderx-elements-textPrimary'),
-    textSecondary: getThemeColor('--coderx-elements-textSecondary'),
-    background: getThemeColor('--coderx-elements-bg-depth-1'),
-    accent: getThemeColor('--coderx-elements-button-primary-text'),
-    border: getThemeColor('--coderx-elements-borderColor'),
+    grid: 'rgba(255, 255, 255, 0.2)',
+    text: getColorToken('--coderx-elements-textPrimary'),
+    textSecondary: getColorToken('--coderx-elements-textSecondary'),
+    background: getColorToken('--coderx-elements-bg-depth-1'),
+    accent: getColorToken('--coderx-elements-button-primary-text'),
+    border: getColorToken('--coderx-elements-borderColor'),
   };
 
   const getChartColors = (index: number) => {
@@ -111,27 +93,27 @@ export function DataVisualization({ chats }: DataVisualizationProps) {
     const baseColors = [
       // Indigo
       {
-        base: getThemeColor('--coderx-elements-button-primary-text'),
+        base: getColorToken('--coderx-elements-button-primary-text'),
       },
 
       // Pink
       {
-        base: isDarkMode ? 'rgb(244, 114, 182)' : 'rgb(236, 72, 153)',
+        base: 'rgb(244, 114, 182)',
       },
 
       // Green
       {
-        base: getThemeColor('--coderx-elements-icon-success'),
+        base: getColorToken('--coderx-elements-icon-success'),
       },
 
       // Yellow
       {
-        base: isDarkMode ? 'rgb(250, 204, 21)' : 'rgb(234, 179, 8)',
+        base: 'rgb(250, 204, 21)',
       },
 
       // Blue
       {
-        base: isDarkMode ? 'rgb(56, 189, 248)' : 'rgb(14, 165, 233)',
+        base: 'rgb(56, 189, 248)',
       },
     ];
 
@@ -161,8 +143,8 @@ export function DataVisualization({ chats }: DataVisualizationProps) {
     }
 
     return {
-      bg: `rgba(${r}, ${g}, ${b}, ${isDarkMode ? 0.7 : 0.5})`,
-      border: `rgba(${r}, ${g}, ${b}, ${isDarkMode ? 0.9 : 0.8})`,
+      bg: `rgba(${r}, ${g}, ${b}, 0.7)`,
+      border: `rgba(${r}, ${g}, ${b}, 0.9)`,
     };
   };
 
@@ -234,9 +216,7 @@ export function DataVisualization({ chats }: DataVisualizationProps) {
       tooltip: {
         titleColor: chartColors.text,
         bodyColor: chartColors.text,
-        backgroundColor: isDarkMode
-          ? 'rgba(23, 23, 23, 0.8)' // Dark bg using Tailwind gray-900
-          : 'rgba(255, 255, 255, 0.8)', // Light bg
+        backgroundColor: 'rgba(23, 23, 23, 0.8)',
         borderColor: chartColors.border,
         borderWidth: 1,
       },

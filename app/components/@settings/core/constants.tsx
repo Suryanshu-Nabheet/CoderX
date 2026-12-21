@@ -1,5 +1,6 @@
 import type { TabType } from './types';
 import { User, Settings, Bell, Star, Database, Cloud, Laptop, Github, Wrench, List } from 'lucide-react';
+import { SiNetlify } from 'react-icons/si';
 
 // GitLab icon component
 const GitLabIcon = ({ className }: { className?: string }) => (
@@ -15,16 +16,6 @@ const GitLabIcon = ({ className }: { className?: string }) => (
 const VercelIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className || 'w-4 h-4'} aria-hidden="true">
     <path fill="currentColor" d="M12 2L2 19.777h20L12 2z" />
-  </svg>
-);
-
-// Netlify icon component
-const NetlifyIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className || 'w-4 h-4'} aria-hidden="true">
-    <path
-      fill="currentColor"
-      d="M16.934 8.519a1.044 1.044 0 0 1 .303-.23l2.349-1.045a.983.983 0 0 1 .905 0c.264.12.49.328.651.599l.518 1.065c.17.35.17.761 0 1.11l-.518 1.065a1.119 1.119 0 0 1-.651.599l-2.35 1.045a1.013 1.013 0 0 1-.904 0l-2.35-1.045a1.119 1.119 0 0 1-.651-.599L13.718 9.02a1.2 1.2 0 0 1 0-1.11l.518-1.065a1.119 1.119 0 0 1 .651-.599l2.35-1.045a.983.983 0 0 1 .697-.061zm-6.051 5.751a1.044 1.044 0 0 1 .303-.23l2.349-1.045a.983.983 0 0 1 .905 0c.264.12.49.328.651.599l.518 1.065c.17.35.17.761 0 1.11l-.518 1.065a1.119 1.119 0 0 1-.651.599l-2.35 1.045a1.013 1.013 0 0 1-.904 0l-2.35-1.045a1.119 1.119 0 0 1-.651-.599l-.518-1.065a1.2 1.2 0 0 1 0-1.11l.518-1.065a1.119 1.119 0 0 1 .651-.599l2.35-1.045a.983.983 0 0 1 .697-.061z"
-    />
   </svg>
 );
 
@@ -48,7 +39,7 @@ export const TAB_ICONS: Record<TabType, React.ComponentType<{ className?: string
   'local-providers': Laptop,
   github: Github,
   gitlab: GitLabIcon,
-  netlify: NetlifyIcon,
+  netlify: SiNetlify,
   vercel: VercelIcon,
   supabase: SupabaseIcon,
   'event-logs': List,
