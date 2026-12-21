@@ -40,9 +40,9 @@ interface ControlPanelProps {
 const BETA_TABS = new Set<TabType>(['local-providers', 'mcp']);
 
 const BetaLabel = () => (
-  <div className="absolute top-2 right-2 px-1.5 py-0.5 rounded-full bg-blue-500/10 dark:bg-blue-500/20">
-    <span className="text-[10px] font-medium text-blue-600 dark:text-blue-400">BETA</span>
-  </div>
+  <span className="rounded-full border border-coderx-elements-borderColor px-1.5 py-0.5 text-[10px] font-medium leading-none text-coderx-elements-textTertiary">
+    Beta
+  </span>
 );
 
 export const ControlPanel = ({ open, onClose }: ControlPanelProps) => {

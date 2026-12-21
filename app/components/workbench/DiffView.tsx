@@ -9,15 +9,12 @@ import '~/styles/diff-view.css';
 import { diffFiles, extractRelativePath } from '~/utils/diff';
 import type { FileHistory } from '~/types/actions';
 import { getLanguageFromExtension } from '~/utils/getLanguageFromExtension';
-import { themeStore } from '~/lib/stores/theme';
 
 interface CodeComparisonProps {
   beforeCode: string;
   afterCode: string;
   language: string;
   filename: string;
-  lightTheme: string;
-  darkTheme: string;
 }
 
 interface DiffBlock {
@@ -345,17 +342,7 @@ const renderContentWarning = (type: 'binary' | 'error') => (
 );
 
 const NoChangesView = memo(
-  ({
-    beforeCode,
-    language,
-    highlighter,
-    theme,
-  }: {
-    beforeCode: string;
-    language: string;
-    highlighter: any;
-    theme: string;
-  }) => (
+  ({ beforeCode, language, highlighter }: { beforeCode: string; language: string; highlighter: any }) => (
     <div className="h-full flex flex-col items-center justify-center p-4">
       <div className="text-center text-coderx-elements-textTertiary">
         <div className="i-ph:files text-4xl text-green-400 mb-2 mx-auto" />
@@ -378,7 +365,7 @@ const NoChangesView = memo(
                       ? highlighter
                           .codeToHtml(line, {
                             lang: language,
-                            theme: theme === 'dark' ? 'github-dark' : 'github-light',
+                            theme: 'github-dark',
                           })
                           .replace(/<\/?pre[^>]*>/g, '')
                           .replace(/<\/?code[^>]*>/g, '')
@@ -408,7 +395,6 @@ const CodeLine = memo(
     highlighter,
     language,
     block,
-    theme,
   }: {
     lineNumber: number;
     content: string;
@@ -416,7 +402,6 @@ const CodeLine = memo(
     highlighter: any;
     language: string;
     block: DiffBlock;
-    theme: string;
   }) => {
     const bgColor = diffLineStyles[type];
 
@@ -424,7 +409,7 @@ const CodeLine = memo(
       if (type === 'unchanged' || !block.charChanges) {
         const highlightedCode = highlighter
           ? highlighter
-              .codeToHtml(content, { lang: language, theme: theme === 'dark' ? 'github-dark' : 'github-light' })
+              .codeToHtml(content, { lang: language, theme: 'github-dark' })
               .replace(/<\/?pre[^>]*>/g, '')
               .replace(/<\/?code[^>]*>/g, '')
           : content;
@@ -440,7 +425,7 @@ const CodeLine = memo(
               ? highlighter
                   .codeToHtml(change.value, {
                     lang: language,
-                    theme: theme === 'dark' ? 'github-dark' : 'github-light',
+                    theme: 'github-dark',
                   })
                   .replace(/<\/?pre[^>]*>/g, '')
                   .replace(/<\/?code[^>]*>/g, '')
@@ -555,7 +540,7 @@ const getSharedHighlighter = async () => {
   }
 
   highlighterPromise = getHighlighter({
-    themes: ['github-dark', 'github-light'],
+    themes: ['github-dark'],
     langs: [
       'typescript',
       'javascript',
@@ -589,7 +574,6 @@ const InlineDiffComparison = memo(({ beforeCode, afterCode, filename, language }
 
   // Use state to hold the shared highlighter instance
   const [highlighter, setHighlighter] = useState<any>(null);
-  const theme = useStore(themeStore);
 
   const toggleFullscreen = useCallback(() => {
     setIsFullscreen((prev) => !prev);
@@ -647,12 +631,11 @@ const InlineDiffComparison = memo(({ beforeCode, afterCode, filename, language }
                   highlighter={highlighter} // Pass the shared instance
                   language={language}
                   block={block}
-                  theme={theme}
                 />
               ))}
             </div>
           ) : (
-            <NoChangesView beforeCode={beforeCode} language={language} highlighter={highlighter} theme={theme} />
+            <NoChangesView beforeCode={beforeCode} language={language} highlighter={highlighter} />
           )}
         </div>
       </div>
@@ -777,8 +760,6 @@ export const DiffView = memo(({ fileHistory, setFileHistory }: DiffViewProps) =>
           afterCode={currentContent}
           language={language}
           filename={selectedFile}
-          lightTheme="github-light"
-          darkTheme="github-dark"
         />
       </div>
     );

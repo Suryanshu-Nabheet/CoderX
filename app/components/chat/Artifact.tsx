@@ -11,7 +11,7 @@ import { WORK_DIR } from '~/utils/constants';
 
 const highlighterOptions = {
   langs: ['shell'],
-  themes: ['light-plus', 'dark-plus'],
+  themes: ['dark-plus'],
 };
 
 const shellHighlighter: HighlighterGeneric<BundledLanguage, BundledTheme> =

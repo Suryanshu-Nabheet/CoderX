@@ -3,7 +3,6 @@ import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Panel, type ImperativePanelHandle } from 'react-resizable-panels';
 import { IconButton } from '~/components/ui/IconButton';
 import { shortcutEventEmitter } from '~/lib/hooks';
-import { themeStore } from '~/lib/stores/theme';
 import { workbenchStore } from '~/lib/stores/workbench';
 import { classNames } from '~/utils/classNames';
 import { Terminal, type TerminalRef } from './Terminal';
@@ -17,7 +16,6 @@ export const DEFAULT_TERMINAL_SIZE = 25;
 
 export const TerminalTabs = memo(() => {
   const showTerminal = useStore(workbenchStore.showTerminal);
-  const theme = useStore(themeStore);
 
   const terminalRefs = useRef<Map<number, TerminalRef>>(new Map());
   const terminalPanelRef = useRef<ImperativePanelHandle>(null);
@@ -101,15 +99,8 @@ export const TerminalTabs = memo(() => {
       terminalToggledByShortcut.current = true;
     });
 
-    const unsubscribeFromThemeStore = themeStore.subscribe(() => {
-      terminalRefs.current.forEach((ref) => {
-        ref?.reloadStyles();
-      });
-    });
-
     return () => {
       unsubscribeFromEventEmitter();
-      unsubscribeFromThemeStore();
     };
   }, []);
 
@@ -236,7 +227,6 @@ export const TerminalTabs = memo(() => {
                     }}
                     onTerminalReady={(terminal) => workbenchStore.attachCoderXTerminal(terminal)}
                     onTerminalResize={(cols, rows) => workbenchStore.onTerminalResize(cols, rows)}
-                    theme={theme}
                   />
                   <TerminalManager
                     terminal={terminalRefs.current.get(index)?.getTerminal() || null}
@@ -260,7 +250,6 @@ export const TerminalTabs = memo(() => {
                     }}
                     onTerminalReady={(terminal) => workbenchStore.attachTerminal(terminal)}
                     onTerminalResize={(cols, rows) => workbenchStore.onTerminalResize(cols, rows)}
-                    theme={theme}
                   />
                   <TerminalManager
                     terminal={terminalRefs.current.get(index)?.getTerminal() || null}

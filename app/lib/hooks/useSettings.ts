@@ -24,7 +24,6 @@ import { logStore } from '~/lib/stores/logs';
 import { getLocalStorage, setLocalStorage } from '~/lib/persistence';
 
 export interface Settings {
-  theme: 'light' | 'dark' | 'system';
   language: string;
   notifications: boolean;
   eventLogs: boolean;
@@ -33,8 +32,7 @@ export interface Settings {
 }
 
 export interface UseSettingsReturn {
-  // Theme and UI settings
-  setTheme: (theme: Settings['theme']) => void;
+  // UI settings
   setLanguage: (language: string) => void;
   setNotifications: (enabled: boolean) => void;
   setEventLogs: (enabled: boolean) => void;
@@ -82,7 +80,6 @@ export function useSettings(): UseSettingsReturn {
   const [settings, setSettings] = useState<Settings>(() => {
     const storedSettings = getLocalStorage('settings');
     return {
-      theme: storedSettings?.theme || 'system',
       language: storedSettings?.language || 'en',
       notifications: storedSettings?.notifications ?? true,
       eventLogs: storedSettings?.eventLogs ?? true,
@@ -143,13 +140,6 @@ export function useSettings(): UseSettingsReturn {
     logStore.logSystem(`Context optimization ${enabled ? 'enabled' : 'disabled'}`);
   }, []);
 
-  const setTheme = useCallback(
-    (theme: Settings['theme']) => {
-      saveSettings({ theme });
-    },
-    [saveSettings],
-  );
-
   const setLanguage = useCallback(
     (language: string) => {
       saveSettings({ language });
@@ -197,7 +187,6 @@ export function useSettings(): UseSettingsReturn {
     setAutoSelectTemplate,
     contextOptimizationEnabled,
     enableContextOptimization,
-    setTheme,
     setLanguage,
     setNotifications,
     setTimezone,

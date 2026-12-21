@@ -601,33 +601,8 @@ export const Preview = memo(({ setSelectedElement }: PreviewProps) => {
 
   // Function to get the frame color based on dark mode
   const getFrameColor = useCallback(() => {
-    // Check if the document has a dark class or data-theme="dark"
-    const isDarkMode =
-      document.documentElement.classList.contains('dark') ||
-      document.documentElement.getAttribute('data-theme') === 'dark' ||
-      window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-    // Return a darker color for light mode, lighter color for dark mode
-    return isDarkMode ? '#555' : '#111';
+    return '#555';
   }, []);
-
-  // Effect to handle color scheme changes
-  useEffect(() => {
-    const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    const handleColorSchemeChange = () => {
-      // Force a re-render when color scheme changes
-      if (showDeviceFrameInPreview) {
-        setShowDeviceFrameInPreview(true);
-      }
-    };
-
-    darkModeMediaQuery.addEventListener('change', handleColorSchemeChange);
-
-    return () => {
-      darkModeMediaQuery.removeEventListener('change', handleColorSchemeChange);
-    };
-  }, [showDeviceFrameInPreview]);
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {

@@ -1,9 +1,6 @@
-import { useStore } from '@nanostores/react';
 import type { LinksFunction } from '@remix-run/node';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from '@remix-run/react';
 import tailwindReset from '@unocss/reset/tailwind-compat.css?url';
-import { themeStore } from './lib/stores/theme';
-import { stripIndents } from './utils/stripIndent';
 import { useEffect } from 'react';
 
 import reactToastifyStyles from 'react-toastify/dist/ReactToastify.css?url';
@@ -37,25 +34,9 @@ export const links: LinksFunction = () => [
   },
 ];
 
-const inlineThemeCode = stripIndents`
-  setCoderXTheme();
-
-  function setCoderXTheme() {
-    let theme = localStorage.getItem('coderx_theme');
-
-    if (!theme) {
-      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-
-    document.querySelector('html')?.setAttribute('data-theme', theme);
-  }
-`;
-
 export function Layout({ children }: { children: React.ReactNode }) {
-  const theme = useStore(themeStore);
-
   return (
-    <html lang="en" data-theme={theme} suppressHydrationWarning>
+    <html lang="en" data-theme="dark">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -63,7 +44,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="copyright" content="© 2026 Suryanshu Nabheet. All rights reserved." />
         <Meta />
         <Links />
-        <script dangerouslySetInnerHTML={{ __html: inlineThemeCode }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -102,15 +82,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 import { logStore } from './lib/stores/logs';
 
 export default function App() {
-  const theme = useStore(themeStore);
-
-  useEffect(() => {
-    document.querySelector('html')?.setAttribute('data-theme', theme);
-  }, [theme]);
-
   useEffect(() => {
     logStore.logSystem('Application initialized', {
-      theme,
       platform: navigator.platform,
       userAgent: navigator.userAgent,
       timestamp: new Date().toISOString(),

@@ -70,7 +70,6 @@ export class ImportExportService {
           coderx_user_profile: this._safeGetItem('coderx_user_profile'),
           coderx_settings: this._safeGetItem('coderx_settings'),
           coderx_profile: this._safeGetItem('coderx_profile'),
-          theme: this._safeGetItem('theme'),
         },
 
         // Provider settings (both local and cloud)

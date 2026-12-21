@@ -77,15 +77,18 @@ export const TabTile: React.FC<TabTileProps> = ({
 
           {/* Label and Description */}
           <div className="flex flex-col items-center mt-4 w-full">
-            <h3
-              className={classNames(
-                'text-[15px] font-medium leading-snug mb-2',
-                'text-coderx-elements-textPrimary',
-                isActive ? 'text-blue-500 dark:text-blue-400/90' : '',
-              )}
-            >
-              {TAB_LABELS[tab.id]}
-            </h3>
+            <div className="mb-2 flex items-center justify-center gap-2">
+              <h3
+                className={classNames(
+                  'text-[15px] font-medium leading-snug',
+                  'text-coderx-elements-textPrimary',
+                  isActive ? 'text-blue-500 dark:text-blue-400/90' : '',
+                )}
+              >
+                {TAB_LABELS[tab.id]}
+              </h3>
+              {children}
+            </div>
             {description && (
               <p
                 className={classNames(
@@ -109,9 +112,6 @@ export const TabTile: React.FC<TabTileProps> = ({
               className="absolute right-4 top-4 h-2 w-2 rounded-full bg-blue-500 dark:bg-blue-400"
             />
           )}
-
-          {/* Children (e.g. Beta Label) */}
-          {children}
         </div>
       </div>
     </div>

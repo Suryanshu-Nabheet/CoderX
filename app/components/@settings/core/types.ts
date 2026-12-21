@@ -26,7 +26,6 @@ export interface UserProfile {
   name: string;
   email: string;
   avatar?: string;
-  theme: 'light' | 'dark' | 'system';
   notifications: boolean;
   password?: string;
   bio?: string;
@@ -107,7 +106,6 @@ export interface Profile {
   avatar?: string;
   preferences?: {
     notifications?: boolean;
-    theme?: 'light' | 'dark' | 'system';
     language?: string;
     timezone?: string;
   };

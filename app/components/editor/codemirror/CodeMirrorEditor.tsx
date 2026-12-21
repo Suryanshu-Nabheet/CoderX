@@ -17,13 +17,12 @@ import {
   type Tooltip,
 } from '@codemirror/view';
 import { memo, useEffect, useRef, useState, type MutableRefObject } from 'react';
-import type { Theme } from '~/types/theme';
 import { classNames } from '~/utils/classNames';
 import { debounce } from '~/utils/debounce';
 import { createScopedLogger, renderLogger } from '~/utils/logger';
 import { isFileLocked, getCurrentChatId } from '~/utils/fileLocks';
 import { BinaryContent } from './BinaryContent';
-import { getTheme, reconfigureTheme } from './cm-theme';
+import { createDarkEditorExtensions } from './editor-appearance';
 import { indentKeyBinding } from './indent';
 import { getLanguage } from './languages';
 import { createEnvMaskingExtension } from './EnvMasking';
@@ -67,7 +66,6 @@ export type OnScrollCallback = (position: ScrollPosition) => void;
 export type OnSaveCallback = () => void;
 
 interface Props {
-  theme: Theme;
   id?: unknown;
   doc?: EditorDocument;
   editable?: boolean;
@@ -133,7 +131,6 @@ export const CodeMirrorEditor = memo(
     onScroll,
     onChange,
     onSave,
-    theme,
     settings,
     className = '',
   }: Props) => {
@@ -146,7 +143,6 @@ export const CodeMirrorEditor = memo(
 
     const containerRef = useRef<HTMLDivElement | null>(null);
     const viewRef = useRef<EditorView>();
-    const themeRef = useRef<Theme>();
     const docRef = useRef<EditorDocument>();
     const editorStatesRef = useRef<EditorStates>();
     const onScrollRef = useRef(onScroll);
@@ -165,7 +161,6 @@ export const CodeMirrorEditor = memo(
 
       // Update the module-level reference for use in tooltip functions
       currentDocRef = doc;
-      themeRef.current = theme;
     });
 
     useEffect(() => {
@@ -238,26 +233,14 @@ export const CodeMirrorEditor = memo(
     }, []);
 
     useEffect(() => {
-      if (!viewRef.current) {
-        return;
-      }
-
-      viewRef.current.dispatch({
-        effects: [reconfigureTheme(theme)],
-      });
-    }, [theme]);
-
-    useEffect(() => {
       editorStatesRef.current = new Map<string, EditorState>();
     }, [id]);
 
     useEffect(() => {
       const editorStates = editorStatesRef.current!;
       const view = viewRef.current!;
-      const theme = themeRef.current!;
-
       if (!doc) {
-        const state = newEditorState('', theme, settings, onScrollRef, debounceScroll, onSaveRef, [
+        const state = newEditorState('', settings, onScrollRef, debounceScroll, onSaveRef, [
           languageCompartment.of([]),
           envMaskingCompartment.of([]),
         ]);
@@ -280,7 +263,7 @@ export const CodeMirrorEditor = memo(
       let state = editorStates.get(doc.filePath);
 
       if (!state) {
-        state = newEditorState(doc.value, theme, settings, onScrollRef, debounceScroll, onSaveRef, [
+        state = newEditorState(doc.value, settings, onScrollRef, debounceScroll, onSaveRef, [
           languageCompartment.of([]),
           envMaskingCompartment.of([createEnvMaskingExtension(() => docRef.current?.filePath)]),
         ]);
@@ -290,14 +273,7 @@ export const CodeMirrorEditor = memo(
 
       view.setState(state);
 
-      setEditorDocument(
-        view,
-        theme,
-        editable,
-        languageCompartment,
-        autoFocusOnDocumentChange,
-        doc as TextEditorDocument,
-      );
+      setEditorDocument(view, editable, languageCompartment, autoFocusOnDocumentChange, doc as TextEditorDocument);
 
       // Check if the file is locked and update the editor state accordingly
       const currentChatId = getCurrentChatId();
@@ -325,7 +301,6 @@ CodeMirrorEditor.displayName = 'CodeMirrorEditor';
 
 function newEditorState(
   content: string,
-  theme: Theme,
   settings: EditorSettings | undefined,
   onScrollRef: MutableRefObject<OnScrollCallback | undefined>,
   debounceScroll: number,
@@ -355,7 +330,7 @@ function newEditorState(
           return false;
         },
       }),
-      getTheme(theme, settings),
+      createDarkEditorExtensions(settings),
       history(),
       keymap.of([
         ...defaultKeymap,
@@ -432,7 +407,6 @@ function setNoDocument(view: EditorView) {
 
 function setEditorDocument(
   view: EditorView,
-  theme: Theme,
   editable: boolean,
   languageCompartment: Compartment,
   autoFocus: boolean,
@@ -464,7 +438,7 @@ function setEditorDocument(
     }
 
     view.dispatch({
-      effects: [languageCompartment.reconfigure([languageSupport]), reconfigureTheme(theme)],
+      effects: [languageCompartment.reconfigure([languageSupport])],
     });
 
     requestAnimationFrame(() => {

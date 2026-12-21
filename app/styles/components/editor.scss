@@ -121,17 +121,7 @@
   --cm-searchMatch-backgroundColor: var(--coderx-elements-editor-searchMatch-backgroundColor, rgba(234, 92, 0, 0.33));
 }
 
-html[data-theme='light'] {
-  --coderx-elements-editor-gutter-textColor: #237893;
-  --coderx-elements-editor-gutter-activeLineTextColor: var(--coderx-elements-textPrimary);
-  --coderx-elements-editor-foldGutter-textColorHover: var(--coderx-elements-textPrimary);
-  --coderx-elements-editor-activeLineBackgroundColor: rgb(50 53 63 / 5%);
-  --coderx-elements-editor-tooltip-backgroundColorSelected: theme('colors.alpha.accent.20');
-  --coderx-elements-editor-search-button-backgroundColor: theme('colors.gray.100');
-  --coderx-elements-editor-search-button-backgroundColorHover: theme('colors.alpha.gray.10');
-}
-
-html[data-theme='dark'] {
+html {
   --cm-backgroundColor: var(--coderx-elements-bg-depth-2);
   --coderx-elements-editor-gutter-textColor: var(--coderx-elements-textTertiary);
   --coderx-elements-editor-gutter-activeLineTextColor: var(--coderx-elements-textSecondary);
